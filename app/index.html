@@ -1,9 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonida Pocket</title>
-<meta name="description" content="Unofficial fan-made pocket guide to GTA VI: every vehicle and weapon with stats, rating, prices, where to find it and unique versions. In English and Italian.">
+<meta name="description" content="Unofficial fan-made pocket guide to GTA VI: every vehicle and weapon with stats, rating, prices and where to find it, plus every robbery target on the map. In English and Italian.">
 <meta property="og:title" content="Leonida Pocket">
-<meta property="og:description" content="Unofficial fan-made pocket guide to GTA VI vehicles and weapons. English and Italian.">
+<meta property="og:description" content="Unofficial fan-made pocket guide to GTA VI vehicles, weapons and robberies. English and Italian.">
 <meta property="og:image" content="thumb.jpg">
 <meta name="theme-color" content="#150a2b">
 <link rel="artifact-thumbnail" href="thumb.jpg">
@@ -55,6 +55,8 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 13v
 .sezioni a { flex: none; display: flex; align-items: center; gap: 6px; text-decoration: none; color: #fff; font-family: var(--f-display); font-size: 18px; letter-spacing: .4px; text-transform: uppercase; padding: 6px 14px 5px; border-radius: 10px; background: rgba(21, 10, 43, .6); border: 1px solid rgba(255, 255, 255, .2); }
 .sezioni a[aria-current] { background: linear-gradient(90deg, var(--rosa), var(--arancio)); color: #1a0620; border-color: transparent; }
 .sezioni a svg { width: 18px; height: 18px; }
+.sezioni a .dollaro { stroke: #1a1030; }
+.sezioni a[aria-current] .dollaro { stroke: #ffd9a8; }
 
 /* ---------- barra filtri ---------- */
 .barra { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(21, 10, 43, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
@@ -156,6 +158,16 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 13v
 .tag.unico { background: var(--rosa); color: #1a0620; }
 .tag.base { background: transparent; border: 1px solid var(--linea); }
 .tag.versioni { background: rgba(255, 209, 102, .16); color: var(--sole); }
+.tag.sic1 { background: rgba(70, 230, 210, .14); color: var(--acqua); }
+.tag.sic2 { background: rgba(255, 209, 102, .16); color: var(--sole); }
+.tag.sic3 { background: rgba(255, 64, 150, .18); color: var(--rosa); }
+.spoiler summary { cursor: pointer; font-size: 13px; color: var(--sole); }
+.spoiler[open] summary { margin-bottom: 6px; }
+.tabella.colpi td { white-space: normal; }
+.tabella.colpi td.soldi { font-size: 12px; }
+.tabella.colpi td.zo { font-family: var(--f-testo); font-size: 12px; text-align: left; min-width: 60px; }
+@media (max-width: 400px) { .sezioni { gap: 5px; } .sezioni a { font-size: 16px; padding: 6px 9px 5px; gap: 5px; } .sezioni a svg { width: 16px; height: 16px; } }
+@media (max-width: 340px) { .sezioni a svg { display: none; } }
 .mini { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 11px; color: var(--testo-2); }
 .mini .bar { height: 5px; border-radius: 3px; background: var(--notte-3); overflow: hidden; }
 .mini .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--rosa), var(--sole)); }
@@ -301,7 +313,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     <div class="kicker">Leonida</div>
     <h1>Pocket</h1>
     <p class="sub" data-i18n="sub">La guida tascabile a GTA VI. Garage: tutti i veicoli, con statistiche, voto, dove trovarli e l'auto vera a cui sono ispirati.</p>
-    <nav class="sezioni" data-i18n-aria="sezioni" aria-label="Sezioni"><a href="#" data-sez="garage" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Garage</a><a href="#armi" data-sez="armi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h17l1-1.5h2V10h-3.5l-1 1H14l-1.2 1.6.7 1.4-1 .5-1-1.5-2.5 1L7.8 19H3.5l2.2-6.2L4.5 11H2z" fill="currentColor"/></svg><span data-i18n="armiNav">Armi</span></a></nav>
+    <nav class="sezioni" data-i18n-aria="sezioni" aria-label="Sezioni"><a href="#" data-sez="garage" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Garage</a><a href="#armi" data-sez="armi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h17l1-1.5h2V10h-3.5l-1 1H14l-1.2 1.6.7 1.4-1 .5-1-1.5-2.5 1L7.8 19H3.5l2.2-6.2L4.5 11H2z" fill="currentColor"/></svg><span data-i18n="armiNav">Armi</span></a><a href="#colpi" data-sez="colpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5l-1.2 2.4C17.4 6.6 20 10.2 20 14.5 20 18.6 16.4 21 12 21s-8-2.4-8-6.5c0-4.3 2.6-7.9 6.7-9.1z" fill="currentColor"/><path d="M13.6 10.3c-.4-.6-1-.9-1.7-.9-1 0-1.7.6-1.7 1.4 0 1.9 3.6 1 3.6 3 0 .9-.8 1.5-1.9 1.5-.8 0-1.5-.3-1.9-.9M12 8.4v1M12 15.3v1" class="dollaro" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="colpiNav">Colpi</span></a></nav>
   </div>
 </header>
 
@@ -313,14 +325,17 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     </div>
     <div class="chips" id="chipsTipo" role="group" data-i18n-aria="tipoAria" aria-label="Tipo di veicolo"></div>
     <div class="pannello" id="pannello" hidden>
-      <label><span data-i18n="unicita">Unicità</span><select id="unico"><option value="" data-i18n="tutti">Tutti</option><option value="base" data-i18n="soloBase">Solo modelli base</option><option value="unico" data-i18n="soloUnici">Solo esemplari unici</option><option value="conunici" data-i18n="conUnici">Modelli con versioni uniche</option></select></label>
+      <label data-sez="garage armi"><span data-i18n="unicita">Unicità</span><select id="unico"><option value="" data-i18n="tutti">Tutti</option><option value="base" data-i18n="soloBase">Solo modelli base</option><option value="unico" data-i18n="soloUnici">Solo esemplari unici</option><option value="conunici" data-i18n="conUnici">Modelli con versioni uniche</option></select></label>
       <label data-sez="garage"><span data-i18n="classe">Classe</span><select id="classe"></select></label>
       <label><span data-i18n="marca">Marca (gioco)</span><select id="marca"></select></label>
       <label data-sez="garage"><span data-i18n="reale">Marca reale</span><select id="reale"></select></label>
       <label data-sez="garage"><span data-i18n="epoca">Epoca</span><select id="era"></select></label>
       <label data-sez="armi"><span data-i18n="calibro">Calibro</span><select id="cal"></select></label>
       <label data-sez="armi"><span data-i18n="fuoco">Tipo di fuoco</span><select id="fu"></select></label>
-      <label><span data-i18n="statistiche">Statistiche</span><select id="constat"><option value="" data-i18n="tutti">Tutti</option><option value="si" data-i18n="conStat">Solo con statistiche</option></select></label>
+      <label data-sez="colpi"><span data-i18n="genere">Genere</span><select id="genere"></select></label>
+      <label data-sez="colpi"><span data-i18n="sicurezza">Sicurezza</span><select id="sic"></select></label>
+      <label data-sez="colpi"><span data-i18n="zona">Zona</span><select id="zona"></select></label>
+      <label data-sez="garage armi"><span data-i18n="statistiche">Statistiche</span><select id="constat"><option value="" data-i18n="tutti">Tutti</option><option value="si" data-i18n="conStat">Solo con statistiche</option></select></label>
       <button class="azz" id="azzera" type="button" data-i18n="azzera">Azzera filtri</button>
     </div>
   </div>
@@ -334,8 +349,11 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     </div>
     <div class="ordine">
       <span class="sel"><select id="ordina" data-i18n-aria="ordinaPer" aria-label="Ordina per">
-        <option value="voto" data-i18n="voto">Voto Pocket</option>
+        <option value="voto" data-i18n="voto" data-sez="garage armi">Voto Pocket</option>
+        <option value="bottino" data-i18n="bottino" data-sez="colpi">Bottino</option>
+        <option value="sicurezza" data-i18n="sicurezza" data-sez="colpi">Sicurezza</option>
         <option value="nome" data-i18n="nome">Nome</option>
+        <option value="zona" data-i18n="zona" data-sez="colpi">Zona</option>
         <option value="velocita" data-i18n="velocita" data-sez="garage">Velocità</option>
         <option value="accelerazione" data-i18n="accelerazione" data-sez="garage">Accelerazione</option>
         <option value="asfalto" data-i18n="asfalto" data-sez="garage">Tenuta asfalto</option>
@@ -439,6 +457,23 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         inVendita: "In vendita da", ricarica: p => "munizioni " + p, hAcc: "Munizioni e accessori", munizioni: "Munizioni",
         accTesto: "Accessori montabili, per tipo", dotazione: "Parti montate di serie", colpi: n => n + " colpi",
         chiuso: "Armeria chiusa", chiusoSub: "Non riesco a leggere l'elenco delle armi. Ricarica la pagina."
+      },
+      colpiNav: "Colpi", genere: "Genere", sicurezza: "Sicurezza", zona: "Zona", bottino: "Bottino",
+      // sezione Colpi: queste voci sostituiscono quelle del Garage
+      colpi: {
+        sub: "La guida tascabile a GTA VI. Colpi: negozi, gioiellerie, banche e gang da rapinare, con sicurezza, bottino e posizione. E i ricettatori.",
+        cerca: "Cerca nome, zona, banda…", cercaAria: "Cerca colpi", tipoAria: "Tipo di colpo",
+        carico: "Preparo il colpo…", caricoSub: "Sto leggendo l'elenco dei colpi.",
+        tipi: { negozio: "Negozi", gioielleria: "Gioiellerie", banca: "Banche", prestiti: "Prestiti su paga", gang: "Gang", ricettatore: "Ricettatori" },
+        tipo1: { negozio: "Negozio", gioielleria: "Gioielleria", banca: "Banca", prestiti: "Prestiti su paga", gang: "Gang", ricettatore: "Ricettatore" },
+        marca: "Catena o banda", veicolo: "Colpo", nessunVeicolo: "Nessun colpo", tuttiChip: "Tutti", nessunaFoto: "Nessuna mappa",
+        legenda: "Sicurezza e bottino stimato come li mostra la scheda del colpo sulla mappa del gioco (– se non si conoscono). Tocca un'intestazione per ordinare.",
+        sicN: ["", "Bassa", "Media", "Alta"], sicCorta: "Sic.", sicTag: s => "Sicurezza " + ["", "bassa", "media", "alta"][s],
+        circa: "circa", bottinoStimato: "Bottino stimato", dentro: "Cosa c'è da prendere", valori: "Oggetti di valore",
+        hColpo: "Il colpo", hDove: "Dove si trova", hSblocco: "Quando si sblocca", spoiler: "Spoiler sulla storia: tocca per vedere",
+        approssimativa: "Posizione indicativa: il cerchio segna la zona, non il punto esatto.",
+        compra: "Cosa compra", paga: "Quanto paga", nessunDato: "Sicurezza e bottino di questo colpo non sono ancora noti.",
+        chiuso: "Colpo saltato", chiusoSub: "Non riesco a leggere l'elenco dei colpi. Ricarica la pagina."
       }
     },
     en: {
@@ -506,6 +541,22 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         inVendita: "Sold at", ricarica: p => "ammo " + p, hAcc: "Ammo and attachments", munizioni: "Ammo",
         accTesto: "Attachments you can fit, by type", dotazione: "Fitted as standard", colpi: n => n + " rounds",
         chiuso: "Gun shop closed", chiusoSub: "Couldn't read the weapon list. Reload the page."
+      },
+      colpiNav: "Robberies", genere: "Kind", sicurezza: "Security", zona: "Area", bottino: "Take",
+      colpi: {
+        sub: "Your pocket guide to GTA VI. Robberies: stores, jewelers, banks and gangs to hit, with security, take and location. Plus the fences.",
+        cerca: "Search name, area, gang…", cercaAria: "Search robberies", tipoAria: "Robbery type",
+        carico: "Casing the joint…", caricoSub: "Reading the robbery list.",
+        tipi: { negozio: "Stores", gioielleria: "Jewelers", banca: "Banks", prestiti: "Payday loans", gang: "Gangs", ricettatore: "Fences" },
+        tipo1: { negozio: "Store", gioielleria: "Jeweler", banca: "Bank", prestiti: "Payday loans", gang: "Gang", ricettatore: "Fence" },
+        marca: "Chain or gang", veicolo: "Robbery", nessunVeicolo: "No robberies", tuttiChip: "All", nessunaFoto: "No map",
+        legenda: "Security and estimated take as the robbery's map card shows them in the game (– when unknown). Tap a header to sort.",
+        sicN: ["", "Low", "Medium", "High"], sicCorta: "Sec.", sicTag: s => ["", "Low", "Medium", "High"][s] + " security",
+        circa: "about", bottinoStimato: "Estimated take", dentro: "What there is to take", valori: "Key valuables",
+        hColpo: "The job", hDove: "Where it is", hSblocco: "When it unlocks", spoiler: "Story spoiler: tap to show",
+        approssimativa: "Approximate location: the circle marks the area, not the exact spot.",
+        compra: "What they buy", paga: "How much they pay", nessunDato: "This robbery's security and take aren't known yet.",
+        chiuso: "Job called off", chiusoSub: "Couldn't read the robbery list. Reload the page."
       }
     }
   };
@@ -517,8 +568,9 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   if (LINGUE.includes(daUrl)) LINGUA = daUrl;
   // scrive ?lang= nell'indirizzo (tiene l'eventuale #veicolo), così un link condiviso apre nella stessa lingua
   const segnaLingua = () => { try { const u = new URL(location.href); u.searchParams.set("lang", LINGUA); history.replaceState(null, "", u); } catch (e) {} };
-  // sezione: Garage (#, #<veicolo>, #vs/<a>/<b>) o Armi (#armi, #armi/<arma>, #armi/vs/<a>/<b>)
-  const sezDaHash = () => /^#armi(\/|$)/.test(location.hash) ? "armi" : "garage";
+  // sezione: Garage (#, #<veicolo>, #vs/<a>/<b>), Armi (#armi, #armi/<arma>, #armi/vs/<a>/<b>) o Colpi (#colpi, #colpi/<colpo>)
+  const sezDaHash = () => (location.hash.match(/^#(armi|colpi)(\/|$)/) || [, "garage"])[1];
+  const prefisso = sez => sez === "garage" ? "" : sez;  // la sezione nell'indirizzo: "#armi/…", "#colpi/…"
   let SEZ = sezDaHash();
   // testi della lingua scelta, con le voci della sezione attuale al posto di quelle del Garage
   let TESTI = null;
@@ -537,7 +589,13 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     Aereo: '<path d="M21 14.5v-2l-8-4.5V4a1.5 1.5 0 0 0-3 0v4l-8 4.5v2l8-2.5V17l-2.5 1.8V20l4-1 4 1v-1.2L13 17v-5z" fill="currentColor"/>',
     Elicottero: '<path d="M3 5h18M12 5v3M5 12a5 4 0 0 1 5-4h4a4 4 0 0 1 0 8H9a4 4 0 0 1-4-4zm9 4v3M8 19h9M19 11h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     Servizio: '<path d="M2 8h11v8H2zM13 11h4l3 3v2h-7zM2 16h18" fill="currentColor"/><circle cx="6" cy="17.5" r="2" fill="currentColor"/><circle cx="16" cy="17.5" r="2" fill="currentColor"/>',
-    Altro: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+    Altro: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    negozio: '<path d="M3 9l1.5-5h15L21 9v2a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 11zM5 14h14v6H5z" fill="currentColor"/>',
+    gioielleria: '<path d="M6 4h12l4 5-10 11L2 9zM2 9h20M9 4l3 16 3-16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    banca: '<path d="M12 2l10 5v2H2V7zM4 11h3v7H4zM10.5 11h3v7h-3zM17 11h3v7h-3zM2 19.5h20V22H2z" fill="currentColor"/>',
+    prestiti: '<rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+    gang: '<path d="M12 2C7 2 4 5.5 4 10c0 2.6 1.2 4.4 3 5.5V19h10v-3.5c1.8-1.1 3-2.9 3-5.5 0-4.5-3-8-8-8zM8.5 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9 20h6v2H9z" fill="currentColor"/>',
+    ricettatore: '<path d="M7 7V5a5 5 0 0 1 10 0v2h3l-1 14H5L4 7zm2 0h6V5a3 3 0 0 0-6 0z" fill="currentColor"/>'
   };
   // cosa cambia fra le sezioni: file dei dati, tipi (chip), statistiche, filtri del pannello, fogli delle foto, sfondo
   const CFG = {
@@ -550,9 +608,15 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       file: "armi", tipi: ["Pistol", "Revolver", "SMG", "Shotgun", "Assault Rifle", "Tactical Rifle", "Sniper Rifle", "Heavy Weapon", "Launcher", "Melee Weapon", "Explosive", "Other"], tipo0: "",
       stat: ["danno", "precisione", "maneggevolezza", "gittata"], filtri: ["unico", "marca", "cal", "fu", "constat"],
       foto: "a", sfondo: "sfondo-armi", fuoco: "38% 30%", salva: "ld-pocket-armi"
+    },
+    // i colpi non hanno statistiche, voto né confronto: si ordinano per bottino
+    colpi: {
+      file: "colpi", tipi: ["negozio", "gioielleria", "banca", "prestiti", "gang", "ricettatore"], tipo0: "", ordina0: "bottino",
+      stat: [], filtri: ["genere", "marca", "sic", "zona"],
+      foto: "c", sfondo: "sfondo-colpi", fuoco: "68% 22%", salva: "ld-pocket-colpi"
     }
   };
-  const TUTTI_FILTRI = ["unico", "classe", "marca", "reale", "era", "constat", "cal", "fu"];
+  const TUTTI_FILTRI = ["unico", "classe", "marca", "reale", "era", "constat", "cal", "fu", "genere", "sic", "zona"];
   let TIPI, STAT_K, FILTRI;
   const statNome = i => L()[STAT_K[i]];
   const tipo = t => L().tipi[t] || t;  // plurale, per i filtri
@@ -573,7 +637,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   function impostaSezione() {
     const c = CFG[SEZ];
     TIPI = c.tipi; STAT_K = c.stat; FILTRI = c.filtri;
-    stato = { q: "", tipo: c.tipo0, ordina: "voto", desc: true, vista: "schede" };
+    stato = { q: "", tipo: c.tipo0, ordina: c.ordina0 || "voto", desc: true, vista: "schede" };
     TUTTI_FILTRI.forEach(k => { stato[k] = ""; });
     try {
       const s = JSON.parse(localStorage.getItem(c.salva) || "{}");
@@ -584,8 +648,9 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     const img = document.querySelector(".hero img.sfondo");
     img.srcset = `${ver(c.sfondo + "-800.webp")} 800w, ${ver(c.sfondo + ".webp")} 1400w`; img.src = ver(`${c.sfondo}-800.webp`); img.style.objectPosition = c.fuoco;
     document.querySelectorAll(".sezioni a").forEach(a => a.dataset.sez === SEZ ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    document.querySelectorAll(".pannello label[data-sez]").forEach(l => { l.hidden = l.dataset.sez !== SEZ; });
-    document.querySelectorAll("#ordina option[data-sez]").forEach(o => { o.hidden = o.disabled = o.dataset.sez !== SEZ; });
+    const di = el => el.dataset.sez.split(" ").includes(SEZ);  // data-sez="garage armi": sezioni in cui si vede
+    document.querySelectorAll(".pannello label[data-sez]").forEach(l => { l.hidden = !di(l); });
+    document.querySelectorAll("#ordina option[data-sez]").forEach(o => { o.hidden = o.disabled = !di(o); });
     $("q").value = "";
   }
   const salva = () => { try { const { q, tipo, ...resto } = stato; localStorage.setItem(CFG[SEZ].salva, JSON.stringify(resto)); } catch (e) {} };
@@ -620,7 +685,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
 
   function init(dati) {
     DATI = dati; BYID = {}; DATI.forEach(v => { BYID[v.id] = v; });
-    DATI.forEach(v => { v._u = (v.v || []).map(x => BYID[x.id]).filter(x => x && x.u); v._q = [v.n, v.nc, v.m, v.c, v.s, v.mr, v.cal, v.fu, tipo(v.t), ...(v.re || []), ...(v.lu || [])].join(" ").toLowerCase(); });
+    DATI.forEach(v => { v._u = (v.v || []).map(x => BYID[x.id]).filter(x => x && x.u); v._q = [v.n, v.nc, v.m, v.c, SEZ === "colpi" ? "" : v.s, v.mr, v.cal, v.fu, v.z, tipo(v.t), ...(v.re || []), ...(v.lu || [])].join(" ").toLowerCase(); });
     // posizione nel Voto Pocket (1 = migliore) fra tutti i veicoli che hanno un voto
     const conVoto = DATI.filter(v => v.vp != null).sort((a, b) => b.vp - a.vp);
     conVoto.forEach((v, i) => { v._pos = i && v.vp === conVoto[i - 1].vp ? conVoto[i - 1]._pos : i + 1; });
@@ -630,9 +695,10 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     const chipTutti = `<button class="chip" data-t="">${L().tuttiChip || L().tutti}<span class="q">${DATI.length}</span></button>`;
     const chips = TIPI.filter(t => perTipo.get(t)).map(t => `<button class="chip" data-t="${esc(t)}">${tipo(t)}<span class="q">${perTipo.get(t)}</span></button>`).join("");
     $("chipsTipo").innerHTML = CFG[SEZ].tipo0 ? chips + chipTutti : chipTutti + chips;
-    const campi = { classe: v => v.c, marca: v => v.m, reale: v => v.mr, era: v => v.e, cal: v => v.cal, fu: v => v.fu };
+    const campi = { classe: v => v.c, marca: v => v.m, reale: v => v.mr, era: v => v.e, cal: v => v.cal, fu: v => v.fu, genere: v => v.c, zona: v => v.z };
     FILTRI.forEach(k => { if (campi[k]) opzioni($(k), conta(campi[k]), L().tutte); });
-    ["ordina", ...FILTRI].forEach(k => { if ($(k).querySelector(`option[value="${CSS.escape(stato[k])}"]:not([disabled])`)) $(k).value = stato[k]; else { if (k === "ordina") $(k).value = "voto"; stato[k] = $(k).value; } });
+    if (FILTRI.includes("sic")) $("sic").innerHTML = `<option value="">${L().tutte}</option>` + [1, 2, 3].map(s => [s, DATI.filter(v => v.s === s).length]).filter(x => x[1]).map(([s, n]) => `<option value="${s}">${L().sicN[s]} (${n})</option>`).join("");
+    ["ordina", ...FILTRI].forEach(k => { if ($(k).querySelector(`option[value="${CSS.escape(stato[k])}"]:not([disabled])`)) $(k).value = stato[k]; else { if (k === "ordina") $(k).value = CFG[SEZ].ordina0 || "voto"; stato[k] = $(k).value; } });
     aggiorna();
     barraScelta();
     apriDaHash();
@@ -642,9 +708,10 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     nome: v => v.n.replace(/^'\d\d\s*/, ""), voto: v => v.vp, marca: v => v.m || "~", reale: v => v.mr || null,
     velocita: v => v.st && v.st[0], accelerazione: v => v.st && v.st[1], asfalto: v => v.st && v.st[2], fuoristrada: v => v.st && v.st[3], resistenza: v => v.st && v.st[4],
     rstrada: v => v.r && v.r[0], rfuori: v => v.r && v.r[1], prezzo: v => v.pr, vendita: v => v.sv, anno: v => v.y, peso: v => v.kg,
-    danno: v => v.st && v.st[0], precisione: v => v.st && v.st[1], maneggevolezza: v => v.st && v.st[2], gittata: v => v.st && v.st[3], caricatore: v => v.mg, costo: v => v.pr
+    danno: v => v.st && v.st[0], precisione: v => v.st && v.st[1], maneggevolezza: v => v.st && v.st[2], gittata: v => v.st && v.st[3], caricatore: v => v.mg, costo: v => v.pr,
+    bottino: v => v.bot && v.bot[1], sicurezza: v => v.s, zona: v => v.z || null
   };
-  const TESTUALI = ["nome", "marca", "reale"];
+  const TESTUALI = ["nome", "marca", "reale", "zona"];
   // colonna in più della tabella quando si ordina per qualcosa che non è una statistica
   const EXTRA = {
     rstrada: ["exStrada", v => v.r && v.r[0]], rfuori: ["exFuori", v => v.r && v.r[1]], prezzo: ["exReg", v => v.pr != null ? fmtSoldi(v.pr) : null],
@@ -663,6 +730,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     vista = DATI.filter(v =>
       (!stato.tipo || v.t === stato.tipo) && (!stato.classe || v.c === stato.classe) && (!stato.marca || v.m === stato.marca) &&
       (!stato.reale || v.mr === stato.reale) && (!stato.era || v.e === stato.era) && (!stato.cal || v.cal === stato.cal) && (!stato.fu || v.fu === stato.fu) &&
+      (!stato.genere || v.c === stato.genere) && (!stato.zona || v.z === stato.zona) && (!stato.sic || v.s === +stato.sic) &&
       (!stato.unico || (stato.unico === "unico" ? v.u : stato.unico === "conunici" ? !v.u && v._u.length : !v.u)) && (!stato.constat || v.st) &&
       (!q || q.split(/\s+/).every(p => v._q.includes(p))));
     const k = CHIAVI[stato.ordina], testo = TESTUALI.includes(stato.ordina), desc = stato.desc;
@@ -713,11 +781,14 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       : `<span class="foto vuota"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONE[v.t] || ICONE.Altro}</svg><small>${L().nessunaFoto}</small></span>`;
   }
   const votoCls = x => x >= 8 ? "alto" : x >= 5 ? "medio" : "basso";
+  // bottino stimato dei colpi: "$500–$2.000", con "circa" se è solo la fascia tipica del genere di negozio
+  const bottino = v => (v.bc ? L().circa + " " : "") + fmtSoldi(v.bot[0]) + "–" + fmtSoldi(v.bot[1]);
   const votoBadge = v => v.vp != null ? `<span class="voto ${votoCls(v.vp)}" title="${L().voto}">${v.vp.toFixed(1)}</span>` : "";
 
   // etichette di un veicolo, uguali nella lista e nel dettaglio: tipo → Unico / ★ N versioni uniche / Base → classe → set
   function etichette(v) {
     const D = L(), nu = !v.u && v._u.length;
+    if (SEZ === "colpi") return `<span class="tag tipo">${esc(tipo1(v.t))}</span>${v.c && v.c !== tipo1(v.t) ? `<span class="tag">${esc(v.c)}</span>` : ""}${v.s ? `<span class="tag sic${v.s}">${esc(D.sicTag(v.s))}</span>` : ""}`;
     return `<span class="tag tipo">${esc(tipo1(v.t))}</span>${v.u ? `<span class="tag unico">${D.unico}</span>` : nu ? `<span class="tag versioni">★ ${D.nVer(nu)}</span>` : `<span class="tag base">${D.base}</span>`}${v.c ? `<span class="tag">${esc(v.c)}</span>` : ""}${v.u && v.s ? `<span class="tag">${esc(v.s)}</span>` : ""}`;
   }
   function card(v) {
@@ -733,12 +804,13 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (ord === "peso" && v.kg) mini = `<div class="mini"><span>${D.peso}</span><span></span><b>${fmtNum(v.kg)} kg</b></div>`;
     if (ord === "costo" && v.pr != null) mini = `<div class="mini"><span>${D.prezzo}</span><span></span><b>${fmtSoldi(v.pr)}</b></div>`;
     if (ord === "caricatore" && v.mg != null) mini = `<div class="mini"><span>${D.caricatore}</span><span></span><b>${v.mg}</b></div>`;
+    if (SEZ === "colpi" && v.bot) mini = `<div class="mini"><span>${D.bottino}</span><span></span><b>${bottino(v)}</b></div>`;
     const nu = !v.u && v._u.length;
     return `<button class="card${v.u ? " unico" : ""}${nu ? " con-unici" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}" data-id="${esc(v.id)}">
       <span class="ritaglio">${foto(v)}</span>
       <span class="card-in">
       <span class="riga1"><span class="nome">${esc(v.n)}</span>${v.y ? `<span class="anno">${v.y}</span>` : ""}${votoBadge(v)}</span>
-      <span class="marca">${SEZ === "armi" ? esc([v.m, v.cal].filter(Boolean).join(" · ") || tipo1(v.t)) : esc(v.m || D.marcaIgnota)}${v.re && v.re.length ? ` · <span class="reale">≈ ${esc(v.re[0])}</span>` : ""}</span>
+      <span class="marca">${SEZ === "colpi" ? esc([v.m, v.z].filter(Boolean).join(" · ")) : SEZ === "armi" ? esc([v.m, v.cal].filter(Boolean).join(" · ") || tipo1(v.t)) : esc(v.m || D.marcaIgnota)}${v.re && v.re.length ? ` · <span class="reale">≈ ${esc(v.re[0])}</span>` : ""}</span>
       <span class="tags">${etichette(v)}</span>
       ${mini}
       </span>
@@ -749,11 +821,14 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   function testaTabella() {
     const D = L(), ex = EXTRA[stato.ordina];
     const th = (k, etich, titolo) => `<th${stato.ordina === k ? ` aria-sort="${stato.desc ? "descending" : "ascending"}"` : ""}><button type="button" data-ord="${k}" title="${esc(titolo)}">${etich}${stato.ordina === k ? (stato.desc ? " ↓" : " ↑") : ""}</button></th>`;
+    if (SEZ === "colpi") return `<p class="legenda">${D.legenda}</p>
+      <table class="tabella colpi"><thead><tr>${th("nome", D.veicolo, D.nome)}${th("sicurezza", D.sicCorta, D.sicurezza)}${th("bottino", D.bottino, D.bottino)}${th("zona", D.zona, D.zona)}</tr></thead><tbody></tbody></table>`;
     return `<p class="legenda">${D.legenda}</p>
       <table class="tabella"><thead><tr>${th("nome", D.veicolo, D.nome)}${th("voto", D.votoCorto, D.voto)}${STAT_K.map((k, i) => th(k, D.corte[i], statNome(i))).join("")}${ex ? th(stato.ordina, D[ex[0]], D[ex[0]]) : ""}</tr></thead><tbody></tbody></table>`;
   }
   function riga(v) {
     const D = L(), ex = EXTRA[stato.ordina], nu = !v.u && v._u.length;
+    if (SEZ === "colpi") return `<tr data-id="${esc(v.id)}" tabindex="0"><td class="v"><span class="rv">${foto(v)}<span><span class="rn">${esc(v.n)}</span><span class="rm">${esc([tipo1(v.t), v.m].filter(Boolean).join(" · "))}</span></span></span></td>${v.s ? `<td><span class="tag sic${v.s}">${esc(D.sicN[v.s])}</span></td>` : `<td class="n vuoto">–</td>`}${v.bot ? `<td class="soldi">${esc(bottino(v)).replace("–", "–<wbr>")}</td>` : `<td class="n vuoto">–</td>`}<td class="zo">${esc(v.z || "–")}</td></tr>`;
     const celle = STAT_K.map((_, i) => {
       const x = v.st && v.st[i];
       return x == null ? `<td class="n vuoto">–</td>` : `<td class="n${x >= 8 ? " top" : ""}" style="--p:${x * 10}%">${x.toFixed(1)}</td>`;
@@ -793,9 +868,10 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     F.querySelectorAll(".foto[data-bg]").forEach(el => el.style.cssText = el.dataset.bg);
     document.body.style.overflow = "hidden";
     ($("indietro") || $("chiudi")).focus();
-    if (!daStoria) { try { history.replaceState(null, "", "#" + (SEZ === "armi" ? "armi/" : "") + hash); } catch (e) {} }
+    if (!daStoria) { try { history.replaceState(null, "", "#" + (prefisso(SEZ) && prefisso(SEZ) + "/") + hash); } catch (e) {} }
   }
   function btnConfronta(v) {
+    if (SEZ === "colpi") return "";
     if (cmp.length === 1 && cmp[0] === v.id) return `<button class="btn-vs togli" id="vsTogli" type="button">${L().togli}</button>`;
     const altro = cmp.length === 1 ? BYID[cmp[0]] : null;
     return `<button class="btn-vs" id="vsBtn" type="button" data-id="${esc(v.id)}">${altro ? esc(L().confrontaCon(altro.n)) : L().confronta}</button>`;
@@ -819,7 +895,19 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (v.dv && v.dv.length) pezziDove.push(lista(pezziDove.length ? D.altreInd : D.indicazioni, v.dv.map(d => `<li>${esc(d.t)}</li>`), "note"));
     const dove = pezziDove.join("") || `<p class="nota">${D.doveIgnoto}${v.u ? "" : D.comune}</p>`;
     let sezioni;
-    if (SEZ === "armi") {
+    if (SEZ === "colpi") {
+      const colpo = [
+        v.s || v.bot || v.de ? griglia([[D.sicurezza, v.s && D.sicN[v.s]], [D.bottinoStimato, v.bot && bottino(v)], [D.dentro, v.de && v.de.join(", ")]]) : "",
+        v.cd ? `<p class="nota">${esc(v.cd)}</p>` : "",
+        v.ov ? lista(D.valori, v.ov.map(x => `<li>${esc(x)}</li>`)) : "",
+        v.cp ? `<div class="blocco"><small>${D.paga}</small>${griglia(v.cp.map(([m, p]) => [m, p || "✓"]))}</div>` : "",
+        v.pa ? `<p>${esc(v.pa)}</p>` : ""
+      ].join("") || (v.t === "ricettatore" ? "" : `<p class="nota">${D.nessunDato}</p>`);
+      sezioni = `
+        ${colpo ? `<div class="sez"><h3>${v.t === "ricettatore" ? D.compra : D.hColpo}</h3>${colpo}</div>` : ""}
+        <div class="sez"><h3>${D.hDove}</h3>${griglia([[D.zona, v.z]])}${v.ap ? `<p class="nota">${D.approssimativa}</p>` : ""}</div>
+        ${v.sb ? `<div class="sez"><h3>${D.hSblocco}</h3><details class="spoiler"><summary>${D.spoiler}</summary><p>${esc(v.sb)}</p></details></div>` : ""}`;
+    } else if (SEZ === "armi") {
       const extra = griglia([[D.caricatore, v.mg != null && D.colpi(v.mg)], [D.fuoco, v.fu]]);
       const acc = [
         v.mu ? `<div class="blocco"><small>${D.munizioni}</small><p>${v.mu.map(esc).join(", ")}</p></div>` : "",
@@ -857,7 +945,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       <div class="f-testa">
         <button class="chiudi" id="chiudi" aria-label="${D.chiudi}">✕</button>
         ${tornaHtml}
-        <div class="marca">${esc([v.m, v.y, v.cal].filter(Boolean).join(" · "))}</div>
+        <div class="marca">${esc([v.m, v.y, v.cal, v.z].filter(Boolean).join(" · "))}</div>
         <h2 id="fTitolo">${esc(v.n)}</h2>
         <div class="tags">${etichette(v)}</div>
         ${btnConfronta(v)}
@@ -873,16 +961,16 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   function chiudi(tieni) {
     $("foglio").hidden = true; $("velo").hidden = true; document.body.style.overflow = ""; pila = []; aperto = null;
     if (!tieni && cmp.length === 2) cmp = [];  // chiuso il confronto, si riparte da zero
-    try { history.replaceState(null, "", location.pathname + location.search + (SEZ === "armi" ? "#armi" : "")); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search + (prefisso(SEZ) && "#" + prefisso(SEZ))); } catch (e) {}
     if (!tieni) { ultimoFocus?.focus?.(); }
     ultimoFocus = null;
     barraScelta();
   }
   function apriDaHash() {
     if (sezDaHash() !== SEZ) return cambiaSezione(sezDaHash());  // i dati della nuova sezione riaprono poi il veicolo o l'arma
-    const h = decodeURIComponent(location.hash.slice(1)).replace(/^armi\/?/, "");
+    const h = decodeURIComponent(location.hash.slice(1)).replace(/^(armi|colpi)\/?/, "");
     const m = h.match(/^vs\/([^/]+)\/([^/]+)$/);
-    if (m && BYID[m[1]] && BYID[m[2]]) { cmp = [m[1], m[2]]; confronto(true, true); }
+    if (m && SEZ !== "colpi" && BYID[m[1]] && BYID[m[2]]) { cmp = [m[1], m[2]]; confronto(true, true); }
     else if (h && BYID[h]) apri(h, true, true);
   }
 
@@ -1021,7 +1109,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     const a = e.target.closest("a[data-sez]"); if (!a) return;
     e.preventDefault();
     if (a.dataset.sez === SEZ) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    try { history.pushState(null, "", location.pathname + location.search + (a.dataset.sez === "armi" ? "#armi" : "")); } catch (e) {}
+    try { history.pushState(null, "", location.pathname + location.search + (prefisso(a.dataset.sez) && "#" + prefisso(a.dataset.sez))); } catch (e) {}
     cambiaSezione(a.dataset.sez);
   });
   window.addEventListener("popstate", () => { if (sezDaHash() !== SEZ) cambiaSezione(sezDaHash()); });
