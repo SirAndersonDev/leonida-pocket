@@ -1,0 +1,10 @@
+# solo in locale: strumenti, dati grezzi, pagine scaricate e note sulle fonti
+cache/
+strumenti/
+data/
+CLAUDE.local.md
+# file di lavoro
+confronto-sfondi.jpg
+__pycache__/
+*.pyc
+.claude/settings.local.json
