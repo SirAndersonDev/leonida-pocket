@@ -11,6 +11,10 @@ Unofficial, fan-made pocket guide to **GTA VI**, made for phones. The first sect
 The second section, **Weapons**, does the same for every gun, blade and explosive: damage, accuracy, handling and range,
 Pocket Rating, magazine and fire mode, where to buy or find it, ammo and attachments, and the unique versions.
 
+The third section, **Robberies**, lists the places you can rob: stores, jewelers and pawn shops, banks, payday loan
+stores and gang hideouts, plus the fences who buy the loot. Each one shows its spot on the official map of Leonida,
+security, estimated take, what there is to take and when it unlocks (hidden as a spoiler).
+
 Available in English and Italian: use the flags in the top right corner, or add `?lang=en` / `?lang=it` to the address.
 
 ## How it's built

@@ -37,14 +37,22 @@ in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, 
    Nel dettaglio: negozi con prezzo e ricarica di munizioni, missioni, indicazioni, munizioni, accessori montabili per
    tipo (modelli base) o parti montate di serie (varianti), scheda. Si apre su tutte le armi (chip "Tutte" in testa).
    Sfondo proprio: key art "lock and load" (Jason e Lucia che caricano le pistole sul cofano di un'auto).
-4. Prossime sezioni (da concordare con l'utente): negozi da svaligiare, missioni, collezionabili, mappa,
-   checklist "ce l'ho" sincronizzata.
+4. **Colpi** (v9): i posti da rapinare, con chip per tipo (negozi, gioiellerie e banchi dei pegni, banche, prestiti su
+   paga, gang, ricettatori), filtri per genere, catena o banda, sicurezza e zona, ordinamento per bottino (predefinito),
+   sicurezza, nome e zona. Al posto della foto, il ritaglio della **mappa ufficiale di Leonida** col segnaposto (cerchio
+   largo se la posizione è indicativa). Nel dettaglio: sicurezza, bottino stimato (o fascia "circa" per i liquori),
+   cosa c'è dentro, testo del gioco sulla catena, oggetti di valore delle gang, cosa comprano e quanto pagano i
+   ricettatori, zona e "Quando si sblocca" coperto da spoiler. Niente voto né confronto. Sfondo: key art "robbery".
+   Scelte dell'utente: niente spunta "fatto" né riquadro "Come funziona"; la contea della fonte non si mostra (sbagliata
+   per alcune zone).
+5. Prossime sezioni (da concordare con l'utente): missioni, collezionabili, mappa, checklist "ce l'ho" sincronizzata.
 
 **Sezioni nella pagina:** una sola `index.html`; la configurazione di ogni sezione è in `CFG` (file dei dati, tipi dei
 chip, statistiche, filtri, prefisso dei fogli foto, sfondo, chiave di salvataggio). I testi del Garage sono in
-`T.it`/`T.en`; quelli diversi per le Armi in `T.it.armi`/`T.en.armi`, che li sostituiscono (`rifaiTesti()`). Le parti
+`T.it`/`T.en`; quelli diversi per Armi e Colpi in `T.it.armi`/`T.it.colpi` (e `T.en.…`), che li sostituiscono (`rifaiTesti()`). Le parti
 HTML di una sola sezione hanno `data-sez` (filtri del pannello, voci dell'ordinamento). Indirizzi: Garage `#<id>` e
-`#vs/<a>/<b>` (come prima), Armi `#armi`, `#armi/<id>`, `#armi/vs/<a>/<b>`; il cambio di sezione entra nella cronologia.
+`#vs/<a>/<b>` (come prima), Armi `#armi`, `#armi/<id>`, `#armi/vs/<a>/<b>`, Colpi `#colpi`, `#colpi/<id>`; il cambio di
+sezione entra nella cronologia. `data-sez` può elencare più sezioni (`data-sez="garage armi"`).
 
 ## Struttura
 
@@ -53,20 +61,24 @@ HTML di una sola sezione hanno `data-sez` (filtri del pannello, voci dell'ordina
 | `app/index.html` | la pagina pubblicata (HTML+CSS+JS in un file; testi dell'interfaccia nelle due lingue nell'oggetto `T`) |
 | `app/veicoli-it.json`, `app/veicoli-en.json` | dati compatti per l'app, uno per lingua, generati: non modificarli a mano |
 | `app/armi-it.json`, `app/armi-en.json` | lo stesso per le armi (campi descritti in cima a `prepara_armi.py`) |
-| `app/img/sNN.webp`, `app/img/aNN.webp` | foto di veicoli (`s`) e armi (`a`) impacchettate in fogli 4x4 da 432x216 (generati da `immagini.py`) |
+| `app/colpi-it.json`, `app/colpi-en.json` | lo stesso per i colpi (campi descritti in cima a `prepara_colpi.py`) |
+| `app/img/sNN.webp`, `aNN`, `cNN` | foto di veicoli (`s`), armi (`a`) e ritagli della mappa dei colpi (`c`) in fogli 4x4 da 432x216 (generati da `immagini.py`) |
 | `app/sfondo*.webp`, `app/thumb.jpg` | sfondo dell'intestazione del Garage e copertina: key art "rooftop" (Jason e Lucia dell'era Trailer 2; quella del Trailer 1 all'utente non piace) |
 | `app/sfondo-armi*.webp` | sfondo delle Armi: key art "lock and load" |
+| `app/sfondo-colpi*.webp` | sfondo dei Colpi: key art "robbery" (Jason e Lucia col fazzoletto davanti a un Xero Food Mart) |
 | `.github/versiona.py` | al momento della pubblicazione aggiunge `?v=<impronta>` a dati, foto e sfondi e scrive `versione.json`: la pagina aperta si ricarica da sola se esce una versione nuova. In locale non gira (file senza `?v=`) |
 | `data/veicoli.json` | dati completi uniti dalle fonti, generati (solo locale) |
 | `data/traduzioni.json` | traduzioni italiane dei testi "dove trovarlo" e delle descrizioni: codice (hash del testo inglese) → testo |
 | `data/immagini.json`, `data/immagini_armi.json` | id → [foglio, cella], generati da `immagini.py` |
 | `data/armi.json` | dati completi delle armi uniti dalle fonti, generati (solo locale) |
+| `data/colpi.json`, `data/immagini_colpi.json` | dati completi dei colpi e posizione dei ritagli nei fogli (solo locale) |
 | `strumenti/scarica.sh` | scarica in `cache/` le pagine delle fonti e (se c'è `data/veicoli.json`) le foto |
 | `strumenti/estrai.py` | legge `cache/`, unisce le fonti e scrive `data/veicoli.json` |
 | `strumenti/traduzioni.py` | esporta i testi ("dove trovarlo" e descrizioni) ancora da tradurre e importa le traduzioni |
 | `strumenti/immagini.py` | impacchetta le foto di `cache/img` e `cache/img_gtb` nei fogli `app/img/sNN.webp` |
 | `strumenti/prepara_app.py` | da `data/veicoli.json` a `app/veicoli-it.json` e `app/veicoli-en.json` (etichette e testi per lingua, prezzi numerici, foto, voto) |
 | `strumenti/scarica_armi.sh`, `estrai_armi.py`, `prepara_armi.py` | lo stesso giro per le armi (`cache/armi/` → `data/armi.json` → `app/armi-*.json`); in `prepara_armi.py` le tabelle di traduzione fisse (tipo di fuoco, munizioni, parti) |
+| `strumenti/scarica_colpi.sh`, `estrai_colpi.py`, `mappe_colpi.py`, `prepara_colpi.py` | lo stesso per i colpi; `mappe_colpi.py` ritaglia la mappa ufficiale attorno a ogni colpo; in `estrai_colpi.py` le schede lette nel gioco (`CARTE`), i ricettatori e gli sblocchi, in `prepara_colpi.py` le tabelle di traduzione fisse |
 | `cache/` | pagine HTML e foto scaricate (dati non fidati, si leggono solo con `python -I`; solo locale) |
 | `CLAUDE.local.md` | note sulle fonti (solo locale) |
 
@@ -100,6 +112,14 @@ python -I strumenti/estrai_armi.py cache/armi data/armi.json
 python -I strumenti/immagini.py data/armi.json cache/armi app/img data/immagini_armi.json a
 python -I strumenti/traduzioni.py esporta data/armi.json data/da_tradurre.txt   # poi traduci e importa come sopra
 python -I strumenti/prepara_armi.py data/armi.json app        # scrive armi-it.json e armi-en.json
+
+# colpi
+bash strumenti/scarica_colpi.sh      # pagine e tasselli della mappa in cache/colpi; --rifai per riscaricare tutto (~1 min)
+python -I strumenti/estrai_colpi.py cache/colpi data/colpi.json
+python -I strumenti/mappe_colpi.py data/colpi.json cache/colpi
+python -I strumenti/immagini.py data/colpi.json cache/colpi app/img data/immagini_colpi.json c
+python -I strumenti/traduzioni.py esporta data/colpi.json data/da_tradurre.txt  # poi traduci e importa come sopra
+python -I strumenti/prepara_colpi.py data/colpi.json app      # scrive colpi-it.json e colpi-en.json
 ```
 
 Traduzioni: `prepara_app.py` traduce da solo le frasi sui soldi (pochi schemi fissi con Moses, Randy e Pay 'n' Spray; se uno schema non torna resta l'inglese).
@@ -135,14 +155,17 @@ Archivo (testo), JetBrains Mono (numeri).
   così, prendendosi il rischio di richieste di rimozione. README e piè di pagina dicono solo che il progetto non è
   affiliato con Rockstar Games né Take-Two Interactive; le fonti non si nominano.
 - Vecchio artifact privato su claude.ai (v7 del solo Garage): abbandonato, non si aggiorna più.
-- ~6 MB in tutto (pagina, dati di veicoli e armi in due lingue, 37 + 13 fogli di foto, due sfondi, copertina). Stato
-  salvato nel browser con le chiavi `ld-pocket` (Garage) e `ld-pocket-armi` (Armi).
+- ~11 MB in tutto (pagina, dati di veicoli, armi e colpi in due lingue, 37 + 13 fogli di foto, 15 fogli di mappa da
+  ~310 KB, tre sfondi, copertina). Stato salvato nel browser con le chiavi `ld-pocket` (Garage), `ld-pocket-armi`
+  (Armi) e `ld-pocket-colpi` (Colpi).
 - Veicoli: 602 (558 dalla lista principale, di cui 281 unici, più 44 versioni di polizia/taxi/mezzi del mondo da
   un'altra fonte). Foto per 591, auto reale per 465, posizione per ~515, statistiche per 440. 142 modelli base hanno
   versioni uniche. "Dove trovarlo", soldi e descrizioni in italiano (707 traduzioni, 460 veicoli con descrizione).
 - Armi: 202 (194 dalla lista principale, di cui 129 varianti uniche, più 8 coltelli/manganello/varianti presenti in
   altre due fonti). Foto per 194, statistiche per 173, 40 modelli base con versioni uniche. 337 testi tradotti.
 - Prova in locale: `.claude/launch.json` → server "app" su `http://localhost:8765` (serve `app/`).
+- Colpi: 234 (107 negozi, 35 gioiellerie e banchi dei pegni, 25 banche, 7 prestiti su paga, 46 nascondigli delle gang,
+  14 ricettatori). Sicurezza nota per 47, bottino per 61; posizione verificata per 127, indicativa per i negozi.
 - Da controllare a mano a ogni aggiornamento: i veicoli che `estrai.py` non riesce ad abbinare e le armi "solo" di
   una fonte stampate da `estrai_armi.py` (vedi `CLAUDE.local.md`).
 - `cache/` pesa ~135 MB: è in `.gitignore`, non va mai nel repo.
@@ -175,3 +198,6 @@ Archivo (testo), JetBrains Mono (numeri).
 - 2026-12-01 — La riga dei tipi (Auto, Moto…, e nelle Armi Pistole, Revolver…) scorre fino al bordo dello schermo invece di tagliarsi al margine della barra.
 - 2026-12-01 — v8: sezione Armi (202 armi, 129 varianti uniche, Voto Pocket per le armi, negozi, munizioni e
   accessori, confronto), con sfondo "lock and load". Pagina a sezioni (`CFG`, `#armi/...`). Tolto da qui l'artifact.
+- 2026-12-01 — v9: sezione Colpi (234 posti da rapinare e ricettatori, ritagli della mappa ufficiale al posto delle
+  foto, sicurezza e bottino dalle schede del gioco, sblocco come spoiler), sfondo "robbery". Barra delle sezioni più
+  stretta sotto 400 px, senza icone sotto 340 px.
