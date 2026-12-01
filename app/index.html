@@ -205,16 +205,16 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 13v
 .anche b { color: var(--testo); font-weight: 600; }
 .reale-top { font-family: var(--f-display); font-weight: 400; font-size: 24px; text-transform: uppercase; color: var(--acqua); line-height: 1.1; }
 .f-foto { margin: -14px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; }
-.versioni-box { background: linear-gradient(135deg, rgba(255, 209, 102, .14), rgba(255, 61, 154, .1)); border: 1px solid rgba(255, 209, 102, .45); border-radius: var(--r); padding: 12px; }
-.versioni-box h3 { margin: 0 0 4px; font-family: var(--f-display); font-weight: 400; font-size: 22px; text-transform: uppercase; color: var(--sole); letter-spacing: .3px; }
-.versioni-box p { margin: 0 0 10px; font-size: 13px; color: var(--testo-2); }
-.galleria { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 46%); gap: 8px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; scroll-snap-type: x mandatory; }
-.galleria button { scroll-snap-align: start; text-align: left; border: 1px solid var(--linea); background: var(--notte-2); border-radius: 12px; padding: 0; overflow: hidden; cursor: pointer; display: grid; min-width: 0; }
+.versioni-box { background: linear-gradient(135deg, rgba(255, 209, 102, .14), rgba(255, 61, 154, .1)); border: 1px solid rgba(255, 209, 102, .45); border-radius: var(--r); padding: 10px; }
+.versioni-box h3 { margin: 0 0 2px; font-family: var(--f-display); font-weight: 400; font-size: 18px; text-transform: uppercase; color: var(--sole); letter-spacing: .3px; }
+.versioni-box p { margin: 0 0 8px; font-size: 12px; color: var(--testo-2); }
+.galleria { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 34%); gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.galleria button { scroll-snap-align: start; text-align: left; border: 1px solid var(--linea); background: var(--notte-2); border-radius: 10px; padding: 0; overflow: hidden; cursor: pointer; display: grid; min-width: 0; }
 .galleria button.u { border-color: rgba(255, 61, 154, .5); }
 .galleria .foto { aspect-ratio: 2 / 1; }
-.galleria .foto.vuota svg { width: 36px; height: 36px; }
-.galleria span.t { padding: 6px 8px 8px; font-size: 13px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
-.galleria span.t small { display: block; color: var(--testo-2); font-weight: 600; font-size: 11.5px; }
+.galleria .foto.vuota svg { width: 28px; height: 28px; }
+.galleria span.t { padding: 5px 7px 6px; font-size: 12px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.galleria span.t small { display: block; color: var(--testo-2); font-weight: 600; font-size: 10.5px; }
 .nota { font-size: 12px; color: var(--testo-2); }
 /* ---------- confronto ---------- */
 .btn-vs { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; max-width: 100%; border: 0; border-radius: 999px; padding: 6px 14px; background: var(--sole); color: #1a0620; font-weight: 800; font-size: 13.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -583,8 +583,24 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     salva();
   }
 
+  // versioni dei file statici: le scrive .github/versiona.py al momento della pubblicazione (in locale restano vuote).
+  // Ogni file si chiede con ?v=<impronta del contenuto>, così dopo un aggiornamento il browser non usa la copia vecchia.
+  const VER = {}, VERSIONE = "";
+  const ver = f => VER[f] ? `${f}?v=${VER[f]}` : f;
+  // se nel frattempo è uscita una versione nuova del sito, si ricarica da solo (all'apertura e quando si torna sulla scheda)
+  function controllaVersione() {
+    if (!VERSIONE) return;
+    fetch("versione.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !d.v || d.v === VERSIONE) return;
+      try { if (sessionStorage.getItem("ld-ricaricata") === d.v) return; sessionStorage.setItem("ld-ricaricata", d.v); } catch (e) {}
+      location.reload();
+    }).catch(() => {});
+  }
+  controllaVersione();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") controllaVersione(); });
+
   // foto impacchettate in fogli 4x4 (img/sNN.webp): v.img = [foglio, cella]; il foglio si carica quando la foto entra in vista
-  const sprite = img => `background-image:url(img/s${String(img[0]).padStart(2, "0")}.webp);background-position:${(img[1] % 4) * 100 / 3}% ${Math.floor(img[1] / 4) * 100 / 3}%`;
+  const sprite = img => `background-image:url(${ver(`img/s${String(img[0]).padStart(2, "0")}.webp`)});background-position:${(img[1] % 4) * 100 / 3}% ${Math.floor(img[1] / 4) * 100 / 3}%`;
   const osserva = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.style.cssText = e.target.dataset.bg; osserva.unobserve(e.target); }
   }), { rootMargin: "400px" }) : null;
@@ -906,7 +922,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   // dati della lingua scelta; se il foglio è aperto si riapre lo stesso veicolo (o confronto) nella nuova lingua
   function carica() {
     applicaTesti();
-    fetch(`veicoli-${LINGUA}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    fetch(ver(`veicoli-${LINGUA}.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       AGGIORNATO = d.aggiornato;
       applicaTesti();
       init(d.veicoli);

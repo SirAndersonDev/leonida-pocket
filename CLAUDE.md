@@ -40,6 +40,7 @@ in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, 
 | `app/veicoli-it.json`, `app/veicoli-en.json` | dati compatti per l'app, uno per lingua, generati: non modificarli a mano |
 | `app/img/sNN.webp` | foto dei veicoli impacchettate in fogli 4x4 da 432x216 (generati da `immagini.py`) |
 | `app/sfondo*.webp`, `app/thumb.jpg` | sfondo dell'intestazione e copertina: key art "rooftop" (Jason e Lucia dell'era Trailer 2; quella del Trailer 1 all'utente non piace) |
+| `.github/versiona.py` | al momento della pubblicazione aggiunge `?v=<impronta>` a dati, foto e sfondo e scrive `versione.json`: la pagina aperta si ricarica da sola se esce una versione nuova. In locale non gira (file senza `?v=`) |
 | `data/veicoli.json` | dati completi uniti dalle fonti, generati (solo locale) |
 | `data/traduzioni.json` | traduzioni italiane dei testi "dove trovarlo" e delle descrizioni: codice (hash del testo inglese) → testo |
 | `data/immagini.json` | id veicolo → [foglio, cella], generato da `immagini.py` |
@@ -145,3 +146,4 @@ Archivo (testo), JetBrains Mono (numeri).
   solo in locale. Storia del repo riscritta da zero.
 - 2026-12-01 — Lingua: al posto delle due bandierine affiancate, una sola bandierina con freccetta che apre un piccolo menu a tendina (Italiano / English).
 - 2026-12-01 — Dettaglio veicolo: etichette uguali a quelle della lista e nello stesso ordine (tipo → Unico / ★ N versioni uniche / Base → classe → set), da un'unica funzione `etichette()`.
+- 2026-12-01 — Riquadro delle versioni uniche nel dettaglio più piccolo. File statici versionati alla pubblicazione (`.github/versiona.py` nel workflow): niente più copie vecchie nella cache, e la pagina si ricarica da sola quando esce una versione nuova (all'apertura e quando si torna sulla scheda).
