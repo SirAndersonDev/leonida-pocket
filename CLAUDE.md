@@ -25,7 +25,7 @@ in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, 
    Niente conteggi (602 veicoli, 281 unici…) nell'intestazione né sopra la lista: l'utente non li vuole. Etichette nell'ordine tipo → Unico / ★ N versioni uniche / Base → classe.
    **Regola dell'utente:** non mostrare quali fonti dicono cosa né se concordano; le info di più fonti si uniscono
    (luoghi in lista, note senza doppioni, auto reali in un'unica lista "Ricorda anche").
-2. **Due lingue** (v7): italiano predefinito e inglese, scelti con le bandierine in alto a destra (chiave `ld-lingua`).
+2. **Due lingue** (v7): italiano predefinito e inglese, scelti dal menu in alto a destra: bandierina della lingua attuale con freccetta, che apre una tendina con le due lingue (chiave `ld-lingua`).
    Ogni lingua ha il suo file di dati; nella versione italiana tutto è tradotto (descrizioni comprese) e non si
    mostra più il testo originale: chi lo vuole usa la versione inglese. Le sintesi automatiche delle fonti non si
    mostrano (ripetevano tracker, posti, trazione, luoghi).
@@ -143,3 +143,4 @@ Archivo (testo), JetBrains Mono (numeri).
 - 2026-12-01 — Tolti dal repo tutti i nomi delle fonti (CLAUDE.md, README, pagina, dati: le note che citavano siti o
   utenti riscritte da `strumenti/note_pulite.py`); `strumenti/`, `data/` e i dettagli sulle fonti (`CLAUDE.local.md`)
   solo in locale. Storia del repo riscritta da zero.
+- 2026-12-01 — Lingua: al posto delle due bandierine affiancate, una sola bandierina con freccetta che apre un piccolo menu a tendina (Italiano / English).

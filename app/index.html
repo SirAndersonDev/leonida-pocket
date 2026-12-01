@@ -264,18 +264,30 @@ body.scegli .card:not(.scelto), body.scegli .tabella tbody tr:not(.scelto) { cur
 .vs-c .voto { font-size: 15px; }
 .vs-sez { margin: 10px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--rosa); font-weight: 800; display: flex; align-items: center; gap: 8px; }
 .vs-sez::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
-.lingue { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); display: flex; gap: 8px; }
-.lingue button { width: 36px; height: 25px; padding: 0; border-radius: 6px; border: 2px solid rgba(255, 255, 255, .35); overflow: hidden; cursor: pointer; opacity: .6; background: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
-.lingue button[aria-pressed="true"] { opacity: 1; border-color: var(--sole); }
+.lingue { position: absolute; z-index: 5; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+.lingue .bandiera { display: block; width: 24px; height: 16px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
 .lingue svg { display: block; width: 100%; height: 100%; }
+#lingua-btn { display: flex; align-items: center; gap: 4px; padding: 3px 5px 3px 4px; border-radius: 7px; border: 2px solid rgba(255, 255, 255, .35); background: rgba(10, 8, 25, .55); color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#lingua-btn[aria-expanded="true"] { border-color: var(--sole); }
+#lingua-btn .freccia { width: 10px; height: 10px; transition: transform .15s; }
+#lingua-btn[aria-expanded="true"] .freccia { transform: rotate(180deg); }
+.lingue-menu { position: absolute; right: 0; top: calc(100% + 5px); min-width: 112px; padding: 3px; border-radius: 8px; background: rgba(14, 10, 30, .96); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.lingue-menu[hidden] { display: none; }
+.lingue-menu button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: #fff; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.lingue-menu button:hover, .lingue-menu button:focus-visible { background: rgba(255, 255, 255, .1); outline: none; }
+.lingue-menu button[aria-checked="true"] { color: var(--sole); font-weight: 700; }
+.lingue-menu .bandiera { width: 20px; height: 13px; }
 footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 30px; color: var(--testo-2); font-size: 12px; }
 </style>
 
 <header class="hero">
   <img class="sfondo" src="sfondo-800.webp" srcset="sfondo-800.webp 800w, sfondo.webp 1400w" sizes="100vw" alt="" fetchpriority="high">
-  <div class="lingue" role="group" data-i18n-aria="lingua" aria-label="Lingua">
-    <button type="button" data-lingua="it" aria-pressed="true" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg></button>
-    <button type="button" data-lingua="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukB"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukA)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+  <div class="lingue">
+    <button type="button" id="lingua-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lingue-menu" data-i18n-aria="lingua" aria-label="Lingua"><span class="bandiera" id="bandiera-att"></span><svg class="freccia" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="lingue-menu" id="lingue-menu" role="menu" hidden>
+      <button type="button" role="menuitemradio" data-lingua="it" aria-checked="false"><span class="bandiera"><svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg></span>Italiano</button>
+      <button type="button" role="menuitemradio" data-lingua="en" aria-checked="false"><span class="bandiera"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukA"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukB"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukA)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukB)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>English</button>
+    </div>
   </div>
   <div class="hero-in">
     <div class="kicker">Leonida</div>
@@ -484,7 +496,11 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = D[el.dataset.i18nPh]; });
     document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", D[el.dataset.i18nAria]); });
     document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = D[el.dataset.i18nTitle]; });
-    document.querySelectorAll(".lingue button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lingua === LINGUA)));
+    document.querySelectorAll(".lingue-menu [data-lingua]").forEach(b => {
+      const att = b.dataset.lingua === LINGUA;
+      b.setAttribute("aria-checked", String(att));
+      if (att) $("bandiera-att").innerHTML = b.querySelector(".bandiera").innerHTML;
+    });
     if (AGGIORNATO) {
       const [g, m, a] = AGGIORNATO.split("/").map(Number);
       $("piede").textContent = D.piede(new Date(a, m - 1, g).toLocaleDateString(LINGUA === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "long", year: "numeric" }));
@@ -856,8 +872,22 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("[data-vista]"); if (b) { stato.vista = b.dataset.vista; aggiorna(); } });
   $("toggle").addEventListener("click", () => { const p = $("pannello"); p.hidden = !p.hidden; $("toggle").setAttribute("aria-expanded", String(!p.hidden)); });
   $("azzera").addEventListener("click", () => { FILTRI.forEach(k => { stato[k] = ""; $(k).value = ""; }); stato.q = ""; $("q").value = ""; aggiorna(); });
-  document.querySelector(".lingue").addEventListener("click", e => {
-    const b = e.target.closest("[data-lingua]"); if (!b || b.dataset.lingua === LINGUA) return;
+  // menu delle lingue: la bandierina attuale con la freccia apre la tendina
+  const menuLingue = (apri, fuoco) => {
+    $("lingue-menu").hidden = !apri; $("lingua-btn").setAttribute("aria-expanded", String(apri));
+    if (apri && fuoco) $("lingue-menu").querySelector('[aria-checked="true"]').focus();
+  };
+  $("lingua-btn").addEventListener("click", e => menuLingue($("lingue-menu").hidden, e.detail === 0));
+  document.addEventListener("click", e => { if (!e.target.closest(".lingue")) menuLingue(false); });
+  $("lingue-menu").addEventListener("keydown", e => {
+    const voci = [...$("lingue-menu").querySelectorAll("[data-lingua]")], i = voci.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.stopPropagation(); menuLingue(false); $("lingua-btn").focus(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); voci[(i + (e.key === "ArrowDown" ? 1 : voci.length - 1)) % voci.length].focus(); }
+  });
+  $("lingue-menu").addEventListener("click", e => {
+    const b = e.target.closest("[data-lingua]"); if (!b) return;
+    menuLingue(false); $("lingua-btn").focus();
+    if (b.dataset.lingua === LINGUA) return;
     LINGUA = b.dataset.lingua;
     try { localStorage.setItem("ld-lingua", LINGUA); } catch (e) {}
     if (new URLSearchParams(location.search).has("lang")) segnaLingua();
