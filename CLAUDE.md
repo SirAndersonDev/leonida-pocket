@@ -172,5 +172,6 @@ Archivo (testo), JetBrains Mono (numeri).
 - 2026-12-01 — Lingua: al posto delle due bandierine affiancate, una sola bandierina con freccetta che apre un piccolo menu a tendina (Italiano / English).
 - 2026-12-01 — Dettaglio veicolo: etichette uguali a quelle della lista e nello stesso ordine (tipo → Unico / ★ N versioni uniche / Base → classe → set), da un'unica funzione `etichette()`.
 - 2026-12-01 — Schede della lista più basse: foto ritagliata in altezza a 3:1 (era 2:1), centrata sull'auto. Riquadro delle versioni uniche nel dettaglio più piccolo. File statici versionati alla pubblicazione (`.github/versiona.py` nel workflow): niente più copie vecchie nella cache, e la pagina si ricarica da sola quando esce una versione nuova (all'apertura e quando si torna sulla scheda).
+- 2026-12-01 — La riga dei tipi (Auto, Moto…) scorre fino al bordo dello schermo invece di tagliarsi al margine della barra.
 - 2026-12-01 — v8: sezione Armi (202 armi, 129 varianti uniche, Voto Pocket per le armi, negozi, munizioni e
   accessori, confronto), con sfondo "lock and load". Pagina a sezioni (`CFG`, `#armi/...`). Tolto da qui l'artifact.
