@@ -1,9 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonida Pocket</title>
-<meta name="description" content="Unofficial fan-made pocket guide to GTA VI: every vehicle with stats, rating, where to find it and the real car behind it. In English and Italian.">
+<meta name="description" content="Unofficial fan-made pocket guide to GTA VI: every vehicle and weapon with stats, rating, prices, where to find it and unique versions. In English and Italian.">
 <meta property="og:title" content="Leonida Pocket">
-<meta property="og:description" content="Unofficial fan-made pocket guide to GTA VI vehicles. English and Italian.">
+<meta property="og:description" content="Unofficial fan-made pocket guide to GTA VI vehicles and weapons. English and Italian.">
 <meta property="og:image" content="thumb.jpg">
 <meta name="theme-color" content="#150a2b">
 <link rel="artifact-thumbnail" href="thumb.jpg">
@@ -301,7 +301,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     <div class="kicker">Leonida</div>
     <h1>Pocket</h1>
     <p class="sub" data-i18n="sub">La guida tascabile a GTA VI. Garage: tutti i veicoli, con statistiche, voto, dove trovarli e l'auto vera a cui sono ispirati.</p>
-    <nav class="sezioni" data-i18n-aria="sezioni" aria-label="Sezioni"><a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Garage</a></nav>
+    <nav class="sezioni" data-i18n-aria="sezioni" aria-label="Sezioni"><a href="#" data-sez="garage" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Garage</a><a href="#armi" data-sez="armi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h17l1-1.5h2V10h-3.5l-1 1H14l-1.2 1.6.7 1.4-1 .5-1-1.5-2.5 1L7.8 19H3.5l2.2-6.2L4.5 11H2z" fill="currentColor"/></svg><span data-i18n="armiNav">Armi</span></a></nav>
   </div>
 </header>
 
@@ -314,10 +314,12 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     <div class="chips" id="chipsTipo" role="group" data-i18n-aria="tipoAria" aria-label="Tipo di veicolo"></div>
     <div class="pannello" id="pannello" hidden>
       <label><span data-i18n="unicita">Unicità</span><select id="unico"><option value="" data-i18n="tutti">Tutti</option><option value="base" data-i18n="soloBase">Solo modelli base</option><option value="unico" data-i18n="soloUnici">Solo esemplari unici</option><option value="conunici" data-i18n="conUnici">Modelli con versioni uniche</option></select></label>
-      <label><span data-i18n="classe">Classe</span><select id="classe"></select></label>
+      <label data-sez="garage"><span data-i18n="classe">Classe</span><select id="classe"></select></label>
       <label><span data-i18n="marca">Marca (gioco)</span><select id="marca"></select></label>
-      <label><span data-i18n="reale">Marca reale</span><select id="reale"></select></label>
-      <label><span data-i18n="epoca">Epoca</span><select id="era"></select></label>
+      <label data-sez="garage"><span data-i18n="reale">Marca reale</span><select id="reale"></select></label>
+      <label data-sez="garage"><span data-i18n="epoca">Epoca</span><select id="era"></select></label>
+      <label data-sez="armi"><span data-i18n="calibro">Calibro</span><select id="cal"></select></label>
+      <label data-sez="armi"><span data-i18n="fuoco">Tipo di fuoco</span><select id="fu"></select></label>
       <label><span data-i18n="statistiche">Statistiche</span><select id="constat"><option value="" data-i18n="tutti">Tutti</option><option value="si" data-i18n="conStat">Solo con statistiche</option></select></label>
       <button class="azz" id="azzera" type="button" data-i18n="azzera">Azzera filtri</button>
     </div>
@@ -334,19 +336,25 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       <span class="sel"><select id="ordina" data-i18n-aria="ordinaPer" aria-label="Ordina per">
         <option value="voto" data-i18n="voto">Voto Pocket</option>
         <option value="nome" data-i18n="nome">Nome</option>
-        <option value="velocita" data-i18n="velocita">Velocità</option>
-        <option value="accelerazione" data-i18n="accelerazione">Accelerazione</option>
-        <option value="asfalto" data-i18n="asfalto">Tenuta asfalto</option>
-        <option value="fuoristrada" data-i18n="fuoristrada">Tenuta fuoristrada</option>
-        <option value="resistenza" data-i18n="resistenza">Resistenza</option>
-        <option value="rstrada" data-i18n="oRstrada">Punt. strada</option>
-        <option value="rfuori" data-i18n="oRfuori">Punt. fuoristrada</option>
-        <option value="prezzo" data-i18n="registrazione">Registrazione</option>
-        <option value="vendita" data-i18n="vendita">Vendita</option>
-        <option value="anno" data-i18n="annoModello">Anno modello</option>
-        <option value="peso" data-i18n="peso">Peso</option>
+        <option value="velocita" data-i18n="velocita" data-sez="garage">Velocità</option>
+        <option value="accelerazione" data-i18n="accelerazione" data-sez="garage">Accelerazione</option>
+        <option value="asfalto" data-i18n="asfalto" data-sez="garage">Tenuta asfalto</option>
+        <option value="fuoristrada" data-i18n="fuoristrada" data-sez="garage">Tenuta fuoristrada</option>
+        <option value="resistenza" data-i18n="resistenza" data-sez="garage">Resistenza</option>
+        <option value="rstrada" data-i18n="oRstrada" data-sez="garage">Punt. strada</option>
+        <option value="rfuori" data-i18n="oRfuori" data-sez="garage">Punt. fuoristrada</option>
+        <option value="danno" data-i18n="danno" data-sez="armi">Danno</option>
+        <option value="precisione" data-i18n="precisione" data-sez="armi">Precisione</option>
+        <option value="maneggevolezza" data-i18n="maneggevolezza" data-sez="armi">Maneggevolezza</option>
+        <option value="gittata" data-i18n="gittata" data-sez="armi">Gittata</option>
+        <option value="caricatore" data-i18n="caricatore" data-sez="armi">Caricatore</option>
+        <option value="prezzo" data-i18n="registrazione" data-sez="garage">Registrazione</option>
+        <option value="costo" data-i18n="prezzo" data-sez="armi">Prezzo</option>
+        <option value="vendita" data-i18n="vendita" data-sez="garage">Vendita</option>
+        <option value="anno" data-i18n="annoModello" data-sez="garage">Anno modello</option>
+        <option value="peso" data-i18n="peso" data-sez="garage">Peso</option>
         <option value="marca" data-i18n="marca">Marca (gioco)</option>
-        <option value="reale" data-i18n="reale">Marca reale</option>
+        <option value="reale" data-i18n="reale" data-sez="garage">Marca reale</option>
       </select></span>
       <button type="button" id="verso">↓</button>
     </div>
@@ -401,12 +409,37 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       togli: "✕ Togli dal confronto", confrontaCon: n => "⇄ Confronta con " + n, confronta: "⇄ Confronta", confronto: "Confronto",
       toccaAltro: "Tocca un altro veicolo per confrontarli", annulla: "Annulla il confronto",
       pari: (a, p) => `Pari: ${a} statistiche a testa${p ? `, ${p} uguali` : ""}.`,
-      avanti: (n, a, b) => `<b>${n}</b> è avanti in ${a} statistiche su 5${b ? `, l'altro in ${b}` : ""}.`,
+      avanti: (n, a, b, tot) => `<b>${n}</b> è avanti in ${a} statistiche su ${tot}${b ? `, l'altro in ${b}` : ""}.`,
       nessunaStat2: "Nessuna statistica pubblicata per questi veicoli.",
       apriScheda: n => "Apri la scheda di " + n, cambia: "Cambia", contro: "contro",
       costoReg: "Costo registrazione", valoreVendita: "Valore di vendita", nessunPrezzo: "Nessun prezzo noto.",
       piede: d => `App non ufficiale fatta da fan, dati aggiornati al ${d}. Grand Theft Auto VI appartiene a Rockstar Games.`,
-      chiuso: "Garage chiuso", chiusoSub: "Non riesco a leggere l'elenco dei veicoli. Ricarica la pagina.", migliaia: "."
+      chiuso: "Garage chiuso", chiusoSub: "Non riesco a leggere l'elenco dei veicoli. Ricarica la pagina.", migliaia: ".",
+      armiNav: "Armi", calibro: "Calibro", fuoco: "Tipo di fuoco", danno: "Danno", precisione: "Precisione", maneggevolezza: "Maneggevolezza",
+      gittata: "Gittata", caricatore: "Caricatore", prezzo: "Prezzo",
+      // sezione Armi: queste voci sostituiscono quelle del Garage
+      armi: {
+        sub: "La guida tascabile a GTA VI. Armi: tutte le armi, con statistiche, voto, prezzi, dove trovarle e versioni uniche.",
+        cerca: "Cerca nome, marca, calibro…", cercaAria: "Cerca armi", tipoAria: "Tipo di arma",
+        carico: "Apro l'armeria…", caricoSub: "Sto leggendo l'elenco delle armi.",
+        tipi: { Pistol: "Pistole", Revolver: "Revolver", SMG: "Mitragliette", Shotgun: "Fucili a pompa", "Assault Rifle": "Fucili d'assalto", "Tactical Rifle": "Fucili tattici",
+          "Sniper Rifle": "Fucili di precisione", "Heavy Weapon": "Armi pesanti", Launcher: "Lanciatori", "Melee Weapon": "Corpo a corpo", Explosive: "Esplosivi", Other: "Altro" },
+        tipo1: { Pistol: "Pistola", Revolver: "Revolver", SMG: "Mitraglietta", Shotgun: "Fucile a pompa", "Assault Rifle": "Fucile d'assalto", "Tactical Rifle": "Fucile tattico",
+          "Sniper Rifle": "Fucile di precisione", "Heavy Weapon": "Arma pesante", Launcher: "Lanciatore", "Melee Weapon": "Arma bianca", Explosive: "Esplosivo", Other: "Altro" },
+        corte: ["Dan", "Pre", "Man", "Git"],
+        legenda: "Voto Pocket 0,1-10 · Dan danno · Pre precisione · Man maneggevolezza · Git gittata (0-10). Tocca un'intestazione per ordinare.",
+        veicolo: "Arma", nessunVeicolo: "Nessuna arma", marcaIgnota: "", tuttiChip: "Tutte", marca: "Marca",
+        votoSpiega: "Il mio voto: media pesata delle statistiche (danno 35%, precisione 25%, gittata 25%, maneggevolezza 15%), in scala da 0,1 a 10 fra tutte le armi che hanno statistiche.",
+        nessunaStat: "Nessuna statistica: armi bianche ed esplosivi non ne hanno.",
+        hDove: "Dove trovarla", doveIgnoto: "Non si conosce un modo preciso per averla.", comune: "",
+        versioniTesto: "Di quest'arma esistono esemplari unici, con finiture o parti speciali. Toccane uno per la sua scheda.",
+        costruitoSu: (b, n) => `È un esemplare unico basato su ${b}${n ? `, che ha altre ${n === 1 ? "una versione unica" : n + " versioni uniche"}` : ""}.`,
+        toccaAltro: "Tocca un'altra arma per confrontarle", nessunaStat2: "Nessuna statistica pubblicata per queste armi.",
+        info: { m: "Marca", c: "Classe", cal: "Calibro", fu: "Tipo di fuoco", mg: "Caricatore", pr: "Prezzo" },
+        inVendita: "In vendita da", ricarica: p => "munizioni " + p, hAcc: "Munizioni e accessori", munizioni: "Munizioni",
+        accTesto: "Accessori montabili, per tipo", dotazione: "Parti montate di serie", colpi: n => n + " colpi",
+        chiuso: "Armeria chiusa", chiusoSub: "Non riesco a leggere l'elenco delle armi. Ricarica la pagina."
+      }
     },
     en: {
       lingua: "Language", sub: "Your pocket guide to GTA VI. Garage: every vehicle, with stats, rating, where to find it and the real car behind it.",
@@ -444,12 +477,36 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       togli: "✕ Remove from comparison", confrontaCon: n => "⇄ Compare with " + n, confronta: "⇄ Compare", confronto: "Comparison",
       toccaAltro: "Tap another vehicle to compare them", annulla: "Cancel comparison",
       pari: (a, p) => `Tie: ${a} stats each${p ? `, ${p} equal` : ""}.`,
-      avanti: (n, a, b) => `<b>${n}</b> is ahead in ${a} of 5 stats${b ? `, the other in ${b}` : ""}.`,
+      avanti: (n, a, b, tot) => `<b>${n}</b> is ahead in ${a} of ${tot} stats${b ? `, the other in ${b}` : ""}.`,
       nessunaStat2: "No stats published for these vehicles.",
       apriScheda: n => "Open details for " + n, cambia: "Change", contro: "versus",
       costoReg: "Registration cost", valoreVendita: "Sale value", nessunPrezzo: "No known price.",
       piede: d => `Unofficial fan-made app, data updated ${d}. Grand Theft Auto VI belongs to Rockstar Games.`,
-      chiuso: "Garage closed", chiusoSub: "Couldn't read the vehicle list. Reload the page.", migliaia: ","
+      chiuso: "Garage closed", chiusoSub: "Couldn't read the vehicle list. Reload the page.", migliaia: ",",
+      armiNav: "Weapons", calibro: "Caliber", fuoco: "Fire mode", danno: "Damage", precisione: "Accuracy", maneggevolezza: "Handling",
+      gittata: "Range", caricatore: "Magazine", prezzo: "Price",
+      armi: {
+        sub: "Your pocket guide to GTA VI. Weapons: every gun and blade, with stats, rating, prices, where to get it and unique versions.",
+        cerca: "Search name, make, caliber…", cercaAria: "Search weapons", tipoAria: "Weapon type",
+        carico: "Opening the gun shop…", caricoSub: "Reading the weapon list.",
+        tipi: { Pistol: "Pistols", Revolver: "Revolvers", SMG: "SMGs", Shotgun: "Shotguns", "Assault Rifle": "Assault rifles", "Tactical Rifle": "Tactical rifles",
+          "Sniper Rifle": "Sniper rifles", "Heavy Weapon": "Heavy weapons", Launcher: "Launchers", "Melee Weapon": "Melee", Explosive: "Explosives", Other: "Other" },
+        tipo1: { Pistol: "Pistol", Revolver: "Revolver", SMG: "SMG", Shotgun: "Shotgun", "Assault Rifle": "Assault rifle", "Tactical Rifle": "Tactical rifle",
+          "Sniper Rifle": "Sniper rifle", "Heavy Weapon": "Heavy weapon", Launcher: "Launcher", "Melee Weapon": "Melee weapon", Explosive: "Explosive", Other: "Other" },
+        corte: ["Dmg", "Acc", "Hdl", "Rng"],
+        legenda: "Pocket Rating 0.1-10 · Dmg damage · Acc accuracy · Hdl handling · Rng range (0-10). Tap a header to sort.",
+        veicolo: "Weapon", nessunVeicolo: "No weapons", marcaIgnota: "", marca: "Make",
+        votoSpiega: "My rating: a weighted average of the stats (damage 35%, accuracy 25%, range 25%, handling 15%), scaled from 0.1 to 10 across every weapon that has stats.",
+        nessunaStat: "No stats: melee weapons and explosives don't have any.",
+        hDove: "Where to get it", doveIgnoto: "No exact way to get it is known.", comune: "",
+        versioniTesto: "This weapon has unique versions, with a special finish or parts. Tap one to open it.",
+        costruitoSu: (b, n) => `A one-off based on the ${b}${n ? `, which has ${n === 1 ? "another unique version" : n + " more unique versions"}` : ""}.`,
+        toccaAltro: "Tap another weapon to compare them", nessunaStat2: "No stats published for these weapons.",
+        info: { m: "Make", c: "Class", cal: "Caliber", fu: "Fire mode", mg: "Magazine", pr: "Price" },
+        inVendita: "Sold at", ricarica: p => "ammo " + p, hAcc: "Ammo and attachments", munizioni: "Ammo",
+        accTesto: "Attachments you can fit, by type", dotazione: "Fitted as standard", colpi: n => n + " rounds",
+        chiuso: "Gun shop closed", chiusoSub: "Couldn't read the weapon list. Reload the page."
+      }
     }
   };
   // lingua: ?lang=it|en nell'indirizzo, altrimenti l'ultima scelta con le bandierine, altrimenti inglese
@@ -460,10 +517,19 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   if (LINGUE.includes(daUrl)) LINGUA = daUrl;
   // scrive ?lang= nell'indirizzo (tiene l'eventuale #veicolo), così un link condiviso apre nella stessa lingua
   const segnaLingua = () => { try { const u = new URL(location.href); u.searchParams.set("lang", LINGUA); history.replaceState(null, "", u); } catch (e) {} };
-  const L = () => T[LINGUA];
+  // sezione: Garage (#, #<veicolo>, #vs/<a>/<b>) o Armi (#armi, #armi/<arma>, #armi/vs/<a>/<b>)
+  const sezDaHash = () => /^#armi(\/|$)/.test(location.hash) ? "armi" : "garage";
+  let SEZ = sezDaHash();
+  // testi della lingua scelta, con le voci della sezione attuale al posto di quelle del Garage
+  let TESTI = null;
+  const L = () => TESTI;
+  const rifaiTesti = () => { TESTI = { ...T[LINGUA], ...(T[LINGUA][SEZ] || {}) }; };
 
-  const TIPI = ["Auto", "Moto", "Bici", "Barca", "Aereo", "Elicottero", "Servizio", "Altro"];
+  const PISTOLA = '<path d="M2 7h17l1-1.5h2V10h-3.5l-1 1H14l-1.2 1.6.7 1.4-1 .5-1-1.5-2.5 1L7.8 19H3.5l2.2-6.2L4.5 11H2z" fill="currentColor"/>';
   const ICONE = {
+    Pistol: PISTOLA, Revolver: PISTOLA, SMG: PISTOLA, Shotgun: PISTOLA, "Assault Rifle": PISTOLA, "Tactical Rifle": PISTOLA, "Sniper Rifle": PISTOLA, "Heavy Weapon": PISTOLA, Launcher: PISTOLA,
+    "Melee Weapon": '<path d="M20.5 2.5L9 14l1 1-2 2 1.5 1.5-1.5 1.5-4-4 1.5-1.5L7 16l2-2 1 1L21.5 3.5z" fill="currentColor"/>',
+    Explosive: '<circle cx="11" cy="14" r="7" fill="currentColor"/><path d="M11 7V4h4l2 2M17 6l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     Auto: '<path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H4a1 1 0 0 1-1-1z M5.5 12h13l-1.4-3.6a1 1 0 0 0-.9-.6H7.8a1 1 0 0 0-.9.6z" fill="currentColor"/>',
     Moto: '<circle cx="5.5" cy="16" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="16" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 16l4-6h5l4 6M13 6h3l1.5 4M9 10h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     Bici: '<circle cx="5.5" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 16L9 9h7l2.5 7M9 9l3.5 7L16 9M8 6h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -473,7 +539,21 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     Servizio: '<path d="M2 8h11v8H2zM13 11h4l3 3v2h-7zM2 16h18" fill="currentColor"/><circle cx="6" cy="17.5" r="2" fill="currentColor"/><circle cx="16" cy="17.5" r="2" fill="currentColor"/>',
     Altro: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
   };
-  const STAT_K = ["velocita", "accelerazione", "asfalto", "fuoristrada", "resistenza"];
+  // cosa cambia fra le sezioni: file dei dati, tipi (chip), statistiche, filtri del pannello, fogli delle foto, sfondo
+  const CFG = {
+    garage: {
+      file: "veicoli", tipi: ["Auto", "Moto", "Bici", "Barca", "Aereo", "Elicottero", "Servizio", "Altro"], tipo0: "Auto",
+      stat: ["velocita", "accelerazione", "asfalto", "fuoristrada", "resistenza"], filtri: ["unico", "classe", "marca", "reale", "era", "constat"],
+      foto: "s", sfondo: "sfondo", fuoco: "72% 25%", salva: "ld-pocket"
+    },
+    armi: {
+      file: "armi", tipi: ["Pistol", "Revolver", "SMG", "Shotgun", "Assault Rifle", "Tactical Rifle", "Sniper Rifle", "Heavy Weapon", "Launcher", "Melee Weapon", "Explosive", "Other"], tipo0: "",
+      stat: ["danno", "precisione", "maneggevolezza", "gittata"], filtri: ["unico", "marca", "cal", "fu", "constat"],
+      foto: "a", sfondo: "sfondo-armi", fuoco: "38% 30%", salva: "ld-pocket-armi"
+    }
+  };
+  const TUTTI_FILTRI = ["unico", "classe", "marca", "reale", "era", "constat", "cal", "fu"];
+  let TIPI, STAT_K, FILTRI;
   const statNome = i => L()[STAT_K[i]];
   const tipo = t => L().tipi[t] || t;  // plurale, per i filtri
   const tipo1 = t => L().tipo1[t] || tipo(t);  // singolare, per l'etichetta di un veicolo
@@ -487,14 +567,28 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   let cmp = [];  // confronto: [id] = primo scelto, in attesa del secondo; [a, b] = confronto aperto
   const VS = "⇄";  // nella pila di "Indietro" indica la schermata di confronto
   const PASSO = 60;
-  // all'apertura si parte sempre dalle sole auto, ordinate per Voto Pocket se non si è scelto altro; ordine, vista e filtri del pannello restano salvati
-  const FILTRI = ["unico", "classe", "marca", "reale", "era", "constat"];
-  const stato = { q: "", tipo: "Auto", ordina: "voto", desc: true, vista: "schede", unico: "", classe: "", marca: "", reale: "", era: "", constat: "" };
-  try {
-    const s = JSON.parse(localStorage.getItem("ld-pocket") || "{}");
-    ["ordina", "desc", "vista", ...FILTRI].forEach(k => { if (k in s) stato[k] = s[k]; });
-  } catch (e) {}
-  const salva = () => { try { const { q, tipo, ...resto } = stato; localStorage.setItem("ld-pocket", JSON.stringify(resto)); } catch (e) {} };
+  // all'apertura il Garage parte dalle sole auto e le Armi da tutte, ordinate per Voto Pocket se non si è scelto altro;
+  // ordine, vista e filtri del pannello restano salvati, separati per sezione
+  let stato;
+  function impostaSezione() {
+    const c = CFG[SEZ];
+    TIPI = c.tipi; STAT_K = c.stat; FILTRI = c.filtri;
+    stato = { q: "", tipo: c.tipo0, ordina: "voto", desc: true, vista: "schede" };
+    TUTTI_FILTRI.forEach(k => { stato[k] = ""; });
+    try {
+      const s = JSON.parse(localStorage.getItem(c.salva) || "{}");
+      ["ordina", "desc", "vista", ...FILTRI].forEach(k => { if (k in s) stato[k] = s[k]; });
+    } catch (e) {}
+    rifaiTesti();
+    // sfondo, sezione evidenziata, filtri e ordinamenti della sezione
+    const img = document.querySelector(".hero img.sfondo");
+    img.srcset = `${ver(c.sfondo + "-800.webp")} 800w, ${ver(c.sfondo + ".webp")} 1400w`; img.src = ver(`${c.sfondo}-800.webp`); img.style.objectPosition = c.fuoco;
+    document.querySelectorAll(".sezioni a").forEach(a => a.dataset.sez === SEZ ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.querySelectorAll(".pannello label[data-sez]").forEach(l => { l.hidden = l.dataset.sez !== SEZ; });
+    document.querySelectorAll("#ordina option[data-sez]").forEach(o => { o.hidden = o.disabled = o.dataset.sez !== SEZ; });
+    $("q").value = "";
+  }
+  const salva = () => { try { const { q, tipo, ...resto } = stato; localStorage.setItem(CFG[SEZ].salva, JSON.stringify(resto)); } catch (e) {} };
 
   // scrive nella pagina i testi fissi della lingua scelta
   function applicaTesti() {
@@ -526,19 +620,19 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
 
   function init(dati) {
     DATI = dati; BYID = {}; DATI.forEach(v => { BYID[v.id] = v; });
-    DATI.forEach(v => { v._u = (v.v || []).map(x => BYID[x.id]).filter(x => x && x.u); v._q = [v.n, v.nc, v.m, v.c, v.s, v.mr, tipo(v.t), ...(v.re || []), ...(v.lu || [])].join(" ").toLowerCase(); });
+    DATI.forEach(v => { v._u = (v.v || []).map(x => BYID[x.id]).filter(x => x && x.u); v._q = [v.n, v.nc, v.m, v.c, v.s, v.mr, v.cal, v.fu, tipo(v.t), ...(v.re || []), ...(v.lu || [])].join(" ").toLowerCase(); });
     // posizione nel Voto Pocket (1 = migliore) fra tutti i veicoli che hanno un voto
     const conVoto = DATI.filter(v => v.vp != null).sort((a, b) => b.vp - a.vp);
     conVoto.forEach((v, i) => { v._pos = i && v.vp === conVoto[i - 1].vp ? conVoto[i - 1]._pos : i + 1; });
     N_VOTO = conVoto.length;
     const perTipo = new Map(); DATI.forEach(v => perTipo.set(v.t, (perTipo.get(v.t) || 0) + 1));
-    $("chipsTipo").innerHTML = TIPI.filter(t => perTipo.get(t)).map(t => `<button class="chip" data-t="${t}">${tipo(t)}<span class="q">${perTipo.get(t)}</span></button>`).join("") +
-      `<button class="chip" data-t="">${L().tutti}<span class="q">${DATI.length}</span></button>`;
-    opzioni($("classe"), conta(v => v.c), L().tutte);
-    opzioni($("marca"), conta(v => v.m), L().tutte);
-    opzioni($("reale"), conta(v => v.mr), L().tutte);
-    opzioni($("era"), conta(v => v.e), L().tutte);
-    ["ordina", ...FILTRI].forEach(k => { if ($(k).querySelector(`option[value="${CSS.escape(stato[k])}"]`)) $(k).value = stato[k]; else stato[k] = $(k).value; });
+    // il chip "Tutti" va in testa quando la sezione si apre su tutti i tipi (Armi), in fondo altrimenti (Garage)
+    const chipTutti = `<button class="chip" data-t="">${L().tuttiChip || L().tutti}<span class="q">${DATI.length}</span></button>`;
+    const chips = TIPI.filter(t => perTipo.get(t)).map(t => `<button class="chip" data-t="${esc(t)}">${tipo(t)}<span class="q">${perTipo.get(t)}</span></button>`).join("");
+    $("chipsTipo").innerHTML = CFG[SEZ].tipo0 ? chips + chipTutti : chipTutti + chips;
+    const campi = { classe: v => v.c, marca: v => v.m, reale: v => v.mr, era: v => v.e, cal: v => v.cal, fu: v => v.fu };
+    FILTRI.forEach(k => { if (campi[k]) opzioni($(k), conta(campi[k]), L().tutte); });
+    ["ordina", ...FILTRI].forEach(k => { if ($(k).querySelector(`option[value="${CSS.escape(stato[k])}"]:not([disabled])`)) $(k).value = stato[k]; else { if (k === "ordina") $(k).value = "voto"; stato[k] = $(k).value; } });
     aggiorna();
     barraScelta();
     apriDaHash();
@@ -547,13 +641,15 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   const CHIAVI = {
     nome: v => v.n.replace(/^'\d\d\s*/, ""), voto: v => v.vp, marca: v => v.m || "~", reale: v => v.mr || null,
     velocita: v => v.st && v.st[0], accelerazione: v => v.st && v.st[1], asfalto: v => v.st && v.st[2], fuoristrada: v => v.st && v.st[3], resistenza: v => v.st && v.st[4],
-    rstrada: v => v.r && v.r[0], rfuori: v => v.r && v.r[1], prezzo: v => v.pr, vendita: v => v.sv, anno: v => v.y, peso: v => v.kg
+    rstrada: v => v.r && v.r[0], rfuori: v => v.r && v.r[1], prezzo: v => v.pr, vendita: v => v.sv, anno: v => v.y, peso: v => v.kg,
+    danno: v => v.st && v.st[0], precisione: v => v.st && v.st[1], maneggevolezza: v => v.st && v.st[2], gittata: v => v.st && v.st[3], caricatore: v => v.mg, costo: v => v.pr
   };
   const TESTUALI = ["nome", "marca", "reale"];
   // colonna in più della tabella quando si ordina per qualcosa che non è una statistica
   const EXTRA = {
     rstrada: ["exStrada", v => v.r && v.r[0]], rfuori: ["exFuori", v => v.r && v.r[1]], prezzo: ["exReg", v => v.pr != null ? fmtSoldi(v.pr) : null],
-    vendita: ["vendita", v => v.sv != null ? fmtSoldi(v.sv) : null], anno: ["anno", v => v.y], peso: ["peso", v => v.kg ? fmtNum(v.kg) : null]
+    vendita: ["vendita", v => v.sv != null ? fmtSoldi(v.sv) : null], anno: ["anno", v => v.y], peso: ["peso", v => v.kg ? fmtNum(v.kg) : null],
+    caricatore: ["caricatore", v => v.mg], costo: ["prezzo", v => v.pr != null ? fmtSoldi(v.pr) : null]
   };
 
   function ordinaPer(k) {
@@ -566,7 +662,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     const q = stato.q.trim().toLowerCase();
     vista = DATI.filter(v =>
       (!stato.tipo || v.t === stato.tipo) && (!stato.classe || v.c === stato.classe) && (!stato.marca || v.m === stato.marca) &&
-      (!stato.reale || v.mr === stato.reale) && (!stato.era || v.e === stato.era) &&
+      (!stato.reale || v.mr === stato.reale) && (!stato.era || v.e === stato.era) && (!stato.cal || v.cal === stato.cal) && (!stato.fu || v.fu === stato.fu) &&
       (!stato.unico || (stato.unico === "unico" ? v.u : stato.unico === "conunici" ? !v.u && v._u.length : !v.u)) && (!stato.constat || v.st) &&
       (!q || q.split(/\s+/).every(p => v._q.includes(p))));
     const k = CHIAVI[stato.ordina], testo = TESTUALI.includes(stato.ordina), desc = stato.desc;
@@ -604,8 +700,8 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   controllaVersione();
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") controllaVersione(); });
 
-  // foto impacchettate in fogli 4x4 (img/sNN.webp): v.img = [foglio, cella]; il foglio si carica quando la foto entra in vista
-  const sprite = img => `background-image:url(${ver(`img/s${String(img[0]).padStart(2, "0")}.webp`)});background-position:${(img[1] % 4) * 100 / 3}% ${Math.floor(img[1] / 4) * 100 / 3}%`;
+  // foto impacchettate in fogli 4x4 (img/sNN.webp per i veicoli, img/aNN.webp per le armi): v.img = [foglio, cella]; il foglio si carica quando la foto entra in vista
+  const sprite = img => `background-image:url(${ver(`img/${CFG[SEZ].foto}${String(img[0]).padStart(2, "0")}.webp`)});background-position:${(img[1] % 4) * 100 / 3}% ${Math.floor(img[1] / 4) * 100 / 3}%`;
   const osserva = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.style.cssText = e.target.dataset.bg; osserva.unobserve(e.target); }
   }), { rootMargin: "400px" }) : null;
@@ -635,12 +731,14 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (ord === "vendita" && v.sv != null) mini = `<div class="mini"><span>${D.vendita}</span><span></span><b>${fmtSoldi(v.sv)}</b></div>`;
     if ((ord === "rstrada" || ord === "rfuori") && v.r) mini = `<div class="mini"><span>${ord === "rstrada" ? D.rStrada : D.rFuori}</span><span></span><b>${v.r[ord === "rstrada" ? 0 : 1]}</b></div>`;
     if (ord === "peso" && v.kg) mini = `<div class="mini"><span>${D.peso}</span><span></span><b>${fmtNum(v.kg)} kg</b></div>`;
+    if (ord === "costo" && v.pr != null) mini = `<div class="mini"><span>${D.prezzo}</span><span></span><b>${fmtSoldi(v.pr)}</b></div>`;
+    if (ord === "caricatore" && v.mg != null) mini = `<div class="mini"><span>${D.caricatore}</span><span></span><b>${v.mg}</b></div>`;
     const nu = !v.u && v._u.length;
     return `<button class="card${v.u ? " unico" : ""}${nu ? " con-unici" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}" data-id="${esc(v.id)}">
       <span class="ritaglio">${foto(v)}</span>
       <span class="card-in">
       <span class="riga1"><span class="nome">${esc(v.n)}</span>${v.y ? `<span class="anno">${v.y}</span>` : ""}${votoBadge(v)}</span>
-      <span class="marca">${esc(v.m || D.marcaIgnota)}${v.re && v.re.length ? ` · <span class="reale">≈ ${esc(v.re[0])}</span>` : ""}</span>
+      <span class="marca">${SEZ === "armi" ? esc([v.m, v.cal].filter(Boolean).join(" · ") || tipo1(v.t)) : esc(v.m || D.marcaIgnota)}${v.re && v.re.length ? ` · <span class="reale">≈ ${esc(v.re[0])}</span>` : ""}</span>
       <span class="tags">${etichette(v)}</span>
       ${mini}
       </span>
@@ -695,7 +793,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     F.querySelectorAll(".foto[data-bg]").forEach(el => el.style.cssText = el.dataset.bg);
     document.body.style.overflow = "hidden";
     ($("indietro") || $("chiudi")).focus();
-    if (!daStoria) { try { history.replaceState(null, "", "#" + hash); } catch (e) {} }
+    if (!daStoria) { try { history.replaceState(null, "", "#" + (SEZ === "armi" ? "armi/" : "") + hash); } catch (e) {} }
   }
   function btnConfronta(v) {
     if (cmp.length === 1 && cmp[0] === v.id) return `<button class="btn-vs togli" id="vsTogli" type="button">${L().togli}</button>`;
@@ -711,18 +809,42 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     const stat = v.st ? `<div class="stat">${STAT_K.map((_, i) => `<span>${statNome(i)}</span><span class="bar"><i style="width:${v.st[i] * 10}%"></i></span><b>${v.st[i].toFixed(1)}</b>`).join("")}</div>
       ${v.r ? `<div class="rating"><div><small>${D.rStrada}</small><b>${v.r[0]}</b></div><div><small>${D.rFuori}</small><b>${v.r[1]}</b></div></div>` : ""}`
       : `<p class="nota">${D.nessunaStat}</p>`;
-    const perf = v.pf && Object.keys(v.pf).length ? `<div class="griglia" style="margin-top:10px">${Object.entries(v.pf).map(([k, [p, n]]) => `<div><small>${esc(D.perf[k] || k)}</small><span>${D.posizione(p, n)}</span></div>`).join("")}</div>` : "";
-    const info = [["m", v.m], ["c", v.c], ["s", v.s], ["e", v.e], ["y", v.y], ["p", v.p], ["tr", v.tr], ["kg", v.kg && fmtNum(v.kg) + " kg"], ["g", v.g], ["tk", v.tk], ["sc", v.sc], ["o", v.o],
-      ["pr", v.pr != null && fmtSoldi(v.pr)], ["sv", v.sv != null && fmtSoldi(v.sv)]].filter(x => x[1]);
-    // dove trovarlo: luoghi, missioni e note di tutte le fonti, uniti
+    const griglia = righe => `<div class="griglia">${righe.filter(x => x[1]).map(([k, x]) => `<div><small>${esc(k)}</small><span>${esc(x)}</span></div>`).join("")}</div>`;
+    const lista = (titolo, voci, cls = "luoghi") => voci && voci.length ? `<div class="blocco"><small>${titolo}</small><ul class="${cls}">${voci.join("")}</ul></div>` : "";
+    // dove trovarlo: negozi, luoghi, missioni e note di tutte le fonti, uniti
     const pezziDove = [];
-    if (v.lu && v.lu.length) pezziDove.push(`<div class="blocco"><small>${D.parcheggiato}</small><ul class="luoghi">${v.lu.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`);
-    if (v.mi && v.mi.length) pezziDove.push(`<div class="blocco"><small>${D.missioni}</small><ul class="luoghi miss">${v.mi.map(([m, c]) => `<li>${esc(m)}${c ? `<small>${D.cap(c)}</small>` : ""}</li>`).join("")}</ul></div>`);
-    if (v.dv && v.dv.length) pezziDove.push(`<div class="blocco"><small>${pezziDove.length ? D.altreInd : D.indicazioni}</small><ul class="note">${v.dv.map(d => `<li>${esc(d.t)}</li>`).join("")}</ul></div>`);
+    if (v.ng) pezziDove.push(lista(D.inVendita, v.ng.map(([n, p, r]) => `<li>${esc(n)}<small>${[p != null && fmtSoldi(p), r != null && D.ricarica(fmtSoldi(r))].filter(Boolean).join(" · ")}</small></li>`), "luoghi miss"));
+    if (v.lu) pezziDove.push(lista(D.parcheggiato, v.lu.map(l => `<li>${esc(l)}</li>`)));
+    if (v.mi) pezziDove.push(lista(D.missioni, v.mi.map(x => { const [m, c] = Array.isArray(x) ? x : [x]; return `<li>${esc(m)}${c ? `<small>${D.cap(c)}</small>` : ""}</li>`; }), "luoghi miss"));
+    if (v.dv && v.dv.length) pezziDove.push(lista(pezziDove.length ? D.altreInd : D.indicazioni, v.dv.map(d => `<li>${esc(d.t)}</li>`), "note"));
     const dove = pezziDove.join("") || `<p class="nota">${D.doveIgnoto}${v.u ? "" : D.comune}</p>`;
-    const reale = v.re && v.re.length
-      ? `<div class="reale-top">${esc(v.re[0])}</div>${v.re.length > 1 ? `<p class="anche">${D.ricorda} ${v.re.slice(1).map(r => `<b>${esc(r)}</b>`).join(", ")}</p>` : ""}`
-      : `<p class="nota">${D.nessunReale}</p>`;
+    let sezioni;
+    if (SEZ === "armi") {
+      const extra = griglia([[D.caricatore, v.mg != null && D.colpi(v.mg)], [D.fuoco, v.fu]]);
+      const acc = [
+        v.mu ? `<div class="blocco"><small>${D.munizioni}</small><p>${v.mu.map(esc).join(", ")}</p></div>` : "",
+        v.ac ? `<div class="blocco"><small>${D.accTesto}</small>${griglia(v.ac.map(([a, n]) => [a, String(n)]))}</div>` : "",
+        v.dt ? lista(D.dotazione, v.dt.map(([p, e]) => `<li>${esc(p)}${e ? `<small>${esc(e)}</small>` : ""}</li>`), "luoghi miss") : ""
+      ].join("");
+      sezioni = `
+        <div class="sez"><h3>${D.hStat}</h3>${voto}${stat}${v.st || v.mg != null ? `<div style="margin-top:10px">${extra}</div>` : ""}</div>
+        <div class="sez"><h3>${D.hDove}</h3>${dove}</div>
+        ${acc ? `<div class="sez"><h3>${D.hAcc}</h3>${acc}</div>` : ""}
+        <div class="sez"><h3>${D.hScheda}</h3>${griglia([[D.info.m, v.m], [D.info.c, tipo1(v.t)], [D.info.cal, v.cal], [D.info.pr, v.pr != null && fmtSoldi(v.pr)]])}</div>`;
+    } else {
+      const perf = v.pf && Object.keys(v.pf).length ? `<div class="griglia" style="margin-top:10px">${Object.entries(v.pf).map(([k, [p, n]]) => `<div><small>${esc(D.perf[k] || k)}</small><span>${D.posizione(p, n)}</span></div>`).join("")}</div>` : "";
+      const info = [["m", v.m], ["c", v.c], ["s", v.s], ["e", v.e], ["y", v.y], ["p", v.p], ["tr", v.tr], ["kg", v.kg && fmtNum(v.kg) + " kg"], ["g", v.g], ["tk", v.tk], ["sc", v.sc], ["o", v.o],
+        ["pr", v.pr != null && fmtSoldi(v.pr)], ["sv", v.sv != null && fmtSoldi(v.sv)]].map(([k, x]) => [D.info[k], x]);
+      const reale = v.re && v.re.length
+        ? `<div class="reale-top">${esc(v.re[0])}</div>${v.re.length > 1 ? `<p class="anche">${D.ricorda} ${v.re.slice(1).map(r => `<b>${esc(r)}</b>`).join(", ")}</p>` : ""}`
+        : `<p class="nota">${D.nessunReale}</p>`;
+      sezioni = `
+        <div class="sez"><h3>${D.hStat}</h3>${voto}${stat}${perf}</div>
+        <div class="sez"><h3>${D.hDove}</h3>${dove}</div>
+        ${v.$ ? `<div class="sez"><h3>${D.hSoldi}</h3><p>${esc(v.$)}</p></div>` : ""}
+        <div class="sez"><h3>${D.hReale}</h3>${reale}</div>
+        <div class="sez"><h3>${D.hScheda}</h3>${griglia(info)}</div>`;
+    }
     const mini = x => `<button class="${x.u ? "u" : ""}" data-id="${esc(x.id)}">${foto(x)}<span class="t">${x.u ? "★ " : ""}${esc(x.n)}<small>${esc(x.u ? (x.s || D.esemplare) : D.modelloBase)}</small></span></button>`;
     let versioni = "";
     if (!v.u && v._u.length) {
@@ -735,7 +857,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       <div class="f-testa">
         <button class="chiudi" id="chiudi" aria-label="${D.chiudi}">✕</button>
         ${tornaHtml}
-        <div class="marca">${esc(v.m || "")}${v.y ? " · " + v.y : ""}</div>
+        <div class="marca">${esc([v.m, v.y, v.cal].filter(Boolean).join(" · "))}</div>
         <h2 id="fTitolo">${esc(v.n)}</h2>
         <div class="tags">${etichette(v)}</div>
         ${btnConfronta(v)}
@@ -744,24 +866,21 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         ${v.img ? `<div class="f-foto"><span class="foto" role="img" aria-label="${esc(v.n)}" style="${sprite(v.img)}"></span></div>` : ""}
         ${versioni}
         ${v.d ? `<div class="sez"><p>${esc(v.d)}</p></div>` : ""}
-        <div class="sez"><h3>${D.hStat}</h3>${voto}${stat}${perf}</div>
-        <div class="sez"><h3>${D.hDove}</h3>${dove}</div>
-        ${v.$ ? `<div class="sez"><h3>${D.hSoldi}</h3><p>${esc(v.$)}</p></div>` : ""}
-        <div class="sez"><h3>${D.hReale}</h3>${reale}</div>
-        <div class="sez"><h3>${D.hScheda}</h3><div class="griglia">${info.map(([k, x]) => `<div><small>${D.info[k]}</small><span>${esc(x)}</span></div>`).join("")}</div></div>
+        ${sezioni}
       </div>`;
     mostraFoglio(id, daStoria);
   }
   function chiudi(tieni) {
     $("foglio").hidden = true; $("velo").hidden = true; document.body.style.overflow = ""; pila = []; aperto = null;
     if (!tieni && cmp.length === 2) cmp = [];  // chiuso il confronto, si riparte da zero
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search + (SEZ === "armi" ? "#armi" : "")); } catch (e) {}
     if (!tieni) { ultimoFocus?.focus?.(); }
     ultimoFocus = null;
     barraScelta();
   }
   function apriDaHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    if (sezDaHash() !== SEZ) return cambiaSezione(sezDaHash());  // i dati della nuova sezione riaprono poi il veicolo o l'arma
+    const h = decodeURIComponent(location.hash.slice(1)).replace(/^armi\/?/, "");
     const m = h.match(/^vs\/([^/]+)\/([^/]+)$/);
     if (m && BYID[m[1]] && BYID[m[2]]) { cmp = [m[1], m[2]]; confronto(true, true); }
     else if (h && BYID[h]) apri(h, true, true);
@@ -810,13 +929,13 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (A.st && B.st) {
       let a = 0, b = 0;
       STAT_K.forEach((_, i) => { if (A.st[i] > B.st[i]) a++; else if (B.st[i] > A.st[i]) b++; });
-      esito = `<p class="vs-esito">${a === b ? D.pari(a, 5 - a - b) : D.avanti(esc((a > b ? A : B).n), Math.max(a, b), Math.min(a, b))}</p>`;
+      esito = `<p class="vs-esito">${a === b ? D.pari(a, STAT_K.length - a - b) : D.avanti(esc((a > b ? A : B).n), Math.max(a, b), Math.min(a, b), STAT_K.length)}</p>`;
     } else if (!A.st && !B.st) esito = `<p class="vs-esito">${D.nessunaStat2}</p>`;
     // classifiche: [posizione, su quanti]; più basso è meglio
     const perf = Object.keys(D.perf).map(k =>
       num(D.perf[k], v => v.pf && v.pf[k] && v.pf[k][0], (_, v) => `<span class="t">${D.posizione(...v.pf[k])}</span>`, false)).join("");
     const testa = (v, lato) => `<div class="vs-testa">
-        <button class="apri" type="button" data-apri="${esc(v.id)}" aria-label="${esc(D.apriScheda(v.n))}">${foto(v)}<span class="sotto">${votoBadge(v)}<span>${esc([v.c, v.u ? D.unico : D.base].filter(Boolean).join(" · "))}</span></span></button>
+        <button class="apri" type="button" data-apri="${esc(v.id)}" aria-label="${esc(D.apriScheda(v.n))}">${foto(v)}<span class="sotto">${votoBadge(v)}<span>${esc([SEZ === "armi" ? tipo1(v.t) : v.c, v.u ? D.unico : D.base].filter(Boolean).join(" · "))}</span></span></button>
         <button class="cambia" type="button" data-cambia="${lato}">${D.cambia}</button>
       </div>`;
     const F = $("foglio");
@@ -825,7 +944,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         <button class="chiudi" id="chiudi" aria-label="${D.chiudi}">✕</button>
         ${tornaHtml}
         <div class="kick">${D.confronto}</div>
-        <div id="fTitolo" class="vs-nomi"><div><b>${esc(A.n)}</b><small>${esc(A.m || "")}${A.y ? " · " + A.y : ""}</small></div><span class="vs-x" aria-label="${D.contro}">VS</span><div><b>${esc(B.n)}</b><small>${esc(B.m || "")}${B.y ? " · " + B.y : ""}</small></div></div>
+        <div id="fTitolo" class="vs-nomi"><div><b>${esc(A.n)}</b><small>${esc([A.m, A.y, A.cal].filter(Boolean).join(" · "))}</small></div><span class="vs-x" aria-label="${D.contro}">VS</span><div><b>${esc(B.n)}</b><small>${esc([B.m, B.y, B.cal].filter(Boolean).join(" · "))}</small></div></div>
       </div>
       <div class="f-corpo">
         <div class="vs-teste">${testa(A, 0)}${testa(B, 1)}</div>
@@ -835,6 +954,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
           <div class="vs-righe">
             ${num(D.voto, v => v.vp, (x, v) => votoBadge(v))}
             ${statRighe}
+            ${num(D.caricatore, v => v.mg, x => `<b>${x}</b>`)}
             ${num(D.rStrada, v => v.r && v.r[0], x => `<b>${x}</b>`)}
             ${num(D.rFuori, v => v.r && v.r[1], x => `<b>${x}</b>`)}
             ${perf}
@@ -843,7 +963,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         <div>
           <div class="vs-sez">${D.hSoldi}</div>
           <div class="vs-righe">
-            ${num(D.costoReg, v => v.pr, x => `<b>${fmtSoldi(x)}</b>`, false)}
+            ${num(SEZ === "armi" ? D.prezzo : D.costoReg, v => v.pr, x => `<b>${fmtSoldi(x)}</b>`, false)}
             ${num(D.valoreVendita, v => v.sv, x => `<b>${fmtSoldi(x)}</b>`)}
             ${!(A.pr ?? B.pr ?? A.sv ?? B.sv) ? `<p class="nota" style="text-align:center">${D.nessunPrezzo}</p>` : ""}
           </div>
@@ -851,6 +971,9 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         <div>
           <div class="vs-sez">${D.hScheda}</div>
           <div class="vs-righe">
+            ${SEZ === "armi" ? [
+               testo(D.info.c, v => tipo1(v.t)), testo(D.info.m, v => v.m), testo(D.info.cal, v => v.cal), testo(D.info.fu, v => v.fu)
+             ].join("") : ""}
             ${testo(D.hReale, v => v.re && v.re[0])}
             ${testo(D.info.c, v => v.c)}
             ${testo(D.info.e, v => [v.e, v.y].filter(Boolean).join(" · "))}
@@ -893,10 +1016,26 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   $("velo").addEventListener("click", () => chiudi());
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("foglio").hidden) chiudi(); });
   window.addEventListener("hashchange", apriDaHash);
-  document.querySelector(".sezioni a[aria-current]").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  // barra delle sezioni: la sezione attuale torna in cima, l'altra si apre (con la sua voce nella cronologia)
+  document.querySelector(".sezioni").addEventListener("click", e => {
+    const a = e.target.closest("a[data-sez]"); if (!a) return;
+    e.preventDefault();
+    if (a.dataset.sez === SEZ) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    try { history.pushState(null, "", location.pathname + location.search + (a.dataset.sez === "armi" ? "#armi" : "")); } catch (e) {}
+    cambiaSezione(a.dataset.sez);
+  });
+  window.addEventListener("popstate", () => { if (sezDaHash() !== SEZ) cambiaSezione(sezDaHash()); });
+  function cambiaSezione(sez) {
+    $("foglio").hidden = true; $("velo").hidden = true; document.body.style.overflow = ""; pila = []; aperto = null; ultimoFocus = null;
+    cmp = []; SEZ = sez; DATI = []; BYID = {};
+    impostaSezione();
+    $("lista").innerHTML = `<div class="vuoto"><strong>${L().carico}</strong>${L().caricoSub}</div>`;
+    barraScelta();
+    carica();
+  }
   $("chipsTipo").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { stato.tipo = c.dataset.t; aggiorna(); } });
   let timer; $("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { stato.q = e.target.value; aggiorna(); }, 120); });
-  FILTRI.forEach(k => $(k).addEventListener("change", e => { stato[k] = e.target.value; aggiorna(); }));
+  TUTTI_FILTRI.forEach(k => $(k).addEventListener("change", e => { stato[k] = e.target.value; aggiorna(); }));
   $("ordina").addEventListener("change", e => ordinaPer(e.target.value));
   $("verso").addEventListener("click", () => { stato.desc = !stato.desc; aggiorna(); });
   document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("[data-vista]"); if (b) { stato.vista = b.dataset.vista; aggiorna(); } });
@@ -924,17 +1063,23 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     carica();
   });
 
-  // dati della lingua scelta; se il foglio è aperto si riapre lo stesso veicolo (o confronto) nella nuova lingua
+  // dati della sezione e della lingua scelte (veicoli-it.json, armi-en.json…); se il foglio è aperto si riapre lo stesso
+  // veicolo/arma (o confronto) nella nuova lingua; una risposta arrivata dopo un altro cambio si ignora
+  let richiesta = 0;
   function carica() {
+    rifaiTesti();
     applicaTesti();
-    fetch(ver(`veicoli-${LINGUA}.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    const n = ++richiesta, file = CFG[SEZ].file;
+    fetch(ver(`${file}-${LINGUA}.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+      if (n !== richiesta) return;
       AGGIORNATO = d.aggiornato;
       applicaTesti();
-      init(d.veicoli);
+      init(d[file]);
     }).catch(err => {
-      $("lista").innerHTML = `<div class="vuoto"><strong>${L().chiuso}</strong>${L().chiusoSub}</div>`;
+      if (n === richiesta) $("lista").innerHTML = `<div class="vuoto"><strong>${L().chiuso}</strong>${L().chiusoSub}</div>`;
     });
   }
+  impostaSezione();
   carica();
 })();
 </script>

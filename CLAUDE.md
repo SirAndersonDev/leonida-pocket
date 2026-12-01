@@ -1,7 +1,7 @@
 # GTA Companion (Leonida Pocket)
 
 App companion non ufficiale per **GTA VI**, in italiano, chiamata **Leonida Pocket** (scelto dall'utente; prima "Leonida Garage", poi "Leonida Dossier":
-nome cambiato perché l'app avrà altre sezioni oltre ai veicoli; "Garage" resta il nome della sezione veicoli). L'output è una **pagina HTML** pensata per lo smartphone,
+nome cambiato perché l'app avrà altre sezioni oltre ai veicoli; "Garage" resta il nome della sezione veicoli). L'output è un **sito statico** (una pagina HTML) pensato per lo smartphone,
 in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, palme).
 
 > **Tieni aggiornato questo file**: a ogni sessione aggiorna "Stato" e aggiungi una riga al "Registro" con la data.
@@ -29,8 +29,22 @@ in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, 
    Ogni lingua ha il suo file di dati; nella versione italiana tutto è tradotto (descrizioni comprese) e non si
    mostra più il testo originale: chi lo vuole usa la versione inglese. Le sintesi automatiche delle fonti non si
    mostrano (ripetevano tracker, posti, trazione, luoghi).
-3. Prossime sezioni (da concordare con l'utente): armi, negozi da svaligiare, missioni, collezionabili, mappa,
+3. **Armi** (v8): stessa struttura del Garage (schede, tabella, filtri, dettaglio, confronto, versioni uniche) per
+   pistole, revolver, mitragliette, fucili, armi pesanti, armi bianche ed esplosivi. Niente controparte reale (non
+   serve, deciso dall'utente). Statistiche 0-10: danno, precisione, maneggevolezza, gittata; in più caricatore e tipo
+   di fuoco. **Voto Pocket** delle armi: danno 35%, precisione 25%, gittata 25%, maneggevolezza 15%, riscalato fra
+   tutte le armi con statistiche (`voto_pocket()` in `prepara_armi.py`); armi bianche ed esplosivi non hanno voto.
+   Nel dettaglio: negozi con prezzo e ricarica di munizioni, missioni, indicazioni, munizioni, accessori montabili per
+   tipo (modelli base) o parti montate di serie (varianti), scheda. Si apre su tutte le armi (chip "Tutte" in testa).
+   Sfondo proprio: key art "lock and load" (Jason e Lucia che caricano le pistole sul cofano di un'auto).
+4. Prossime sezioni (da concordare con l'utente): negozi da svaligiare, missioni, collezionabili, mappa,
    checklist "ce l'ho" sincronizzata.
+
+**Sezioni nella pagina:** una sola `index.html`; la configurazione di ogni sezione è in `CFG` (file dei dati, tipi dei
+chip, statistiche, filtri, prefisso dei fogli foto, sfondo, chiave di salvataggio). I testi del Garage sono in
+`T.it`/`T.en`; quelli diversi per le Armi in `T.it.armi`/`T.en.armi`, che li sostituiscono (`rifaiTesti()`). Le parti
+HTML di una sola sezione hanno `data-sez` (filtri del pannello, voci dell'ordinamento). Indirizzi: Garage `#<id>` e
+`#vs/<a>/<b>` (come prima), Armi `#armi`, `#armi/<id>`, `#armi/vs/<a>/<b>`; il cambio di sezione entra nella cronologia.
 
 ## Struttura
 
@@ -38,17 +52,21 @@ in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, 
 |---|---|
 | `app/index.html` | la pagina pubblicata (HTML+CSS+JS in un file; testi dell'interfaccia nelle due lingue nell'oggetto `T`) |
 | `app/veicoli-it.json`, `app/veicoli-en.json` | dati compatti per l'app, uno per lingua, generati: non modificarli a mano |
-| `app/img/sNN.webp` | foto dei veicoli impacchettate in fogli 4x4 da 432x216 (generati da `immagini.py`) |
-| `app/sfondo*.webp`, `app/thumb.jpg` | sfondo dell'intestazione e copertina: key art "rooftop" (Jason e Lucia dell'era Trailer 2; quella del Trailer 1 all'utente non piace) |
-| `.github/versiona.py` | al momento della pubblicazione aggiunge `?v=<impronta>` a dati, foto e sfondo e scrive `versione.json`: la pagina aperta si ricarica da sola se esce una versione nuova. In locale non gira (file senza `?v=`) |
+| `app/armi-it.json`, `app/armi-en.json` | lo stesso per le armi (campi descritti in cima a `prepara_armi.py`) |
+| `app/img/sNN.webp`, `app/img/aNN.webp` | foto di veicoli (`s`) e armi (`a`) impacchettate in fogli 4x4 da 432x216 (generati da `immagini.py`) |
+| `app/sfondo*.webp`, `app/thumb.jpg` | sfondo dell'intestazione del Garage e copertina: key art "rooftop" (Jason e Lucia dell'era Trailer 2; quella del Trailer 1 all'utente non piace) |
+| `app/sfondo-armi*.webp` | sfondo delle Armi: key art "lock and load" |
+| `.github/versiona.py` | al momento della pubblicazione aggiunge `?v=<impronta>` a dati, foto e sfondi e scrive `versione.json`: la pagina aperta si ricarica da sola se esce una versione nuova. In locale non gira (file senza `?v=`) |
 | `data/veicoli.json` | dati completi uniti dalle fonti, generati (solo locale) |
 | `data/traduzioni.json` | traduzioni italiane dei testi "dove trovarlo" e delle descrizioni: codice (hash del testo inglese) → testo |
-| `data/immagini.json` | id veicolo → [foglio, cella], generato da `immagini.py` |
+| `data/immagini.json`, `data/immagini_armi.json` | id → [foglio, cella], generati da `immagini.py` |
+| `data/armi.json` | dati completi delle armi uniti dalle fonti, generati (solo locale) |
 | `strumenti/scarica.sh` | scarica in `cache/` le pagine delle fonti e (se c'è `data/veicoli.json`) le foto |
 | `strumenti/estrai.py` | legge `cache/`, unisce le fonti e scrive `data/veicoli.json` |
 | `strumenti/traduzioni.py` | esporta i testi ("dove trovarlo" e descrizioni) ancora da tradurre e importa le traduzioni |
 | `strumenti/immagini.py` | impacchetta le foto di `cache/img` e `cache/img_gtb` nei fogli `app/img/sNN.webp` |
 | `strumenti/prepara_app.py` | da `data/veicoli.json` a `app/veicoli-it.json` e `app/veicoli-en.json` (etichette e testi per lingua, prezzi numerici, foto, voto) |
+| `strumenti/scarica_armi.sh`, `estrai_armi.py`, `prepara_armi.py` | lo stesso giro per le armi (`cache/armi/` → `data/armi.json` → `app/armi-*.json`); in `prepara_armi.py` le tabelle di traduzione fisse (tipo di fuoco, munizioni, parti) |
 | `cache/` | pagine HTML e foto scaricate (dati non fidati, si leggono solo con `python -I`; solo locale) |
 | `CLAUDE.local.md` | note sulle fonti (solo locale) |
 
@@ -75,10 +93,18 @@ python -I strumenti/traduzioni.py esporta data/veicoli.json data/da_tradurre.txt
 #   traduci le righe di data/da_tradurre.txt (codice<TAB>testo → codice<TAB>traduzione) in un file, poi:
 python -I strumenti/traduzioni.py importa data/tradotti.txt
 python -I strumenti/prepara_app.py data/veicoli.json app      # scrive veicoli-it.json e veicoli-en.json
+
+# armi
+bash strumenti/scarica_armi.sh       # pagine e foto nuove in cache/armi; --rifai per riscaricare tutto (~5 min)
+python -I strumenti/estrai_armi.py cache/armi data/armi.json
+python -I strumenti/immagini.py data/armi.json cache/armi app/img data/immagini_armi.json a
+python -I strumenti/traduzioni.py esporta data/armi.json data/da_tradurre.txt   # poi traduci e importa come sopra
+python -I strumenti/prepara_armi.py data/armi.json app        # scrive armi-it.json e armi-en.json
 ```
 
 Traduzioni: `prepara_app.py` traduce da solo le frasi sui soldi (pochi schemi fissi con Moses, Randy e Pay 'n' Spray; se uno schema non torna resta l'inglese).
-Gli altri testi (note "dove trovarlo" e descrizioni) passano da `data/traduzioni.json`: `prepara_app.py` avvisa se ne manca qualcuno.
+Gli altri testi (note "dove trovarlo" e descrizioni, di veicoli e armi) passano da `data/traduzioni.json`: `prepara_app.py` e `prepara_armi.py` avvisano se ne manca qualcuno.
+`prepara_armi.py` avvisa anche delle voci nuove che mancano nelle sue tabelle fisse.
 La versione inglese usa i testi originali delle fonti; classi e trazione hanno nomi inglesi uniformati (`CLASSI_EN`, `TRAZIONE_EN`).
 
 Poi pubblica con git (il sito si aggiorna da solo):
@@ -94,12 +120,8 @@ Poi pubblica con git (il sito si aggiorna da solo):
 (`run_in_terminal`). Il repo usa `gh auth git-credential` come credential helper e l'autore dei commit è
 `SirAndersonDev` con l'indirizzo noreply di GitHub (impostati nel `.git/config` del repo, non in quello globale).
 
-L'artifact di claude.ai (sotto) è la vecchia versione privata: non va più aggiornato, a meno che l'utente lo chieda.
-Se servisse: tool Artifact con `file_path` = `app/index.html`, `root` = `app`, `files` con i file cambiati; limiti di
-255 file per pubblicazione e 511 per versione (per questo le foto sono in fogli e non singole).
-
-Regole della pagina: immagini solo dai file pubblicati accanto alla pagina (era un vincolo della CSP dell'artifact; resta
-comodo per avere il sito autonomo). Foto e
+Regole della pagina: immagini solo dai file pubblicati accanto alla pagina (il sito resta autonomo); le foto stanno in
+fogli e non singole (meno file e richieste). Foto e
 key art sono di Rockstar: l'utente le ha autorizzate per uso personale, non commerciale. Niente loghi di Rockstar;
 il piè di pagina dice che è un'app di fan. Font da Google Fonts: Anton (titoli), Yellowtail (scritta "Leonida"),
 Archivo (testo), JetBrains Mono (numeri).
@@ -112,14 +134,17 @@ Archivo (testo), JetBrains Mono (numeri).
 - Contenuti di terzi (key art di Rockstar, foto con filigrana, testi delle fonti): l'utente ha scelto di pubblicarli
   così, prendendosi il rischio di richieste di rimozione. README e piè di pagina dicono solo che il progetto non è
   affiliato con Rockstar Games né Take-Two Interactive; le fonti non si nominano.
-- Vecchio artifact privato: https://claude.ai/artifact/Rim43yBXff8X3txSBqZrt6 (v7, non più aggiornato).
-- ~4,3 MB in tutto di cui 3,4 MB di foto (pagina, dati it + en, 37 fogli di foto, sfondo, copertina). Stato salvato nel
-  browser con la chiave `ld-pocket`.
+- Vecchio artifact privato su claude.ai (v7 del solo Garage): abbandonato, non si aggiorna più.
+- ~6 MB in tutto (pagina, dati di veicoli e armi in due lingue, 37 + 13 fogli di foto, due sfondi, copertina). Stato
+  salvato nel browser con le chiavi `ld-pocket` (Garage) e `ld-pocket-armi` (Armi).
 - Veicoli: 602 (558 dalla lista principale, di cui 281 unici, più 44 versioni di polizia/taxi/mezzi del mondo da
   un'altra fonte). Foto per 591, auto reale per 465, posizione per ~515, statistiche per 440. 142 modelli base hanno
   versioni uniche. "Dove trovarlo", soldi e descrizioni in italiano (707 traduzioni, 460 veicoli con descrizione).
+- Armi: 202 (194 dalla lista principale, di cui 129 varianti uniche, più 8 coltelli/manganello/varianti presenti in
+  altre due fonti). Foto per 194, statistiche per 173, 40 modelli base con versioni uniche. 337 testi tradotti.
 - Prova in locale: `.claude/launch.json` → server "app" su `http://localhost:8765` (serve `app/`).
-- Da controllare a mano a ogni aggiornamento: i veicoli che `estrai.py` non riesce ad abbinare (vedi `CLAUDE.local.md`).
+- Da controllare a mano a ogni aggiornamento: i veicoli che `estrai.py` non riesce ad abbinare e le armi "solo" di
+  una fonte stampate da `estrai_armi.py` (vedi `CLAUDE.local.md`).
 - `cache/` pesa ~135 MB: è in `.gitignore`, non va mai nel repo.
 
 ## Registro
@@ -147,3 +172,5 @@ Archivo (testo), JetBrains Mono (numeri).
 - 2026-12-01 — Lingua: al posto delle due bandierine affiancate, una sola bandierina con freccetta che apre un piccolo menu a tendina (Italiano / English).
 - 2026-12-01 — Dettaglio veicolo: etichette uguali a quelle della lista e nello stesso ordine (tipo → Unico / ★ N versioni uniche / Base → classe → set), da un'unica funzione `etichette()`.
 - 2026-12-01 — Schede della lista più basse: foto ritagliata in altezza a 3:1 (era 2:1), centrata sull'auto. Riquadro delle versioni uniche nel dettaglio più piccolo. File statici versionati alla pubblicazione (`.github/versiona.py` nel workflow): niente più copie vecchie nella cache, e la pagina si ricarica da sola quando esce una versione nuova (all'apertura e quando si torna sulla scheda).
+- 2026-12-01 — v8: sezione Armi (202 armi, 129 varianti uniche, Voto Pocket per le armi, negozi, munizioni e
+  accessori, confronto), con sfondo "lock and load". Pagina a sezioni (`CFG`, `#armi/...`). Tolto da qui l'artifact.
