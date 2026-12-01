@@ -146,4 +146,4 @@ Archivo (testo), JetBrains Mono (numeri).
   solo in locale. Storia del repo riscritta da zero.
 - 2026-12-01 — Lingua: al posto delle due bandierine affiancate, una sola bandierina con freccetta che apre un piccolo menu a tendina (Italiano / English).
 - 2026-12-01 — Dettaglio veicolo: etichette uguali a quelle della lista e nello stesso ordine (tipo → Unico / ★ N versioni uniche / Base → classe → set), da un'unica funzione `etichette()`.
-- 2026-12-01 — Riquadro delle versioni uniche nel dettaglio più piccolo. File statici versionati alla pubblicazione (`.github/versiona.py` nel workflow): niente più copie vecchie nella cache, e la pagina si ricarica da sola quando esce una versione nuova (all'apertura e quando si torna sulla scheda).
+- 2026-12-01 — Schede della lista più basse: foto ritagliata in altezza a 3:1 (era 2:1), centrata sull'auto. Riquadro delle versioni uniche nel dettaglio più piccolo. File statici versionati alla pubblicazione (`.github/versiona.py` nel workflow): niente più copie vecchie nella cache, e la pagina si ricarica da sola quando esce una versione nuova (all'apertura e quando si torna sulla scheda).
