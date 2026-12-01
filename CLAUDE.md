@@ -144,3 +144,4 @@ Archivo (testo), JetBrains Mono (numeri).
   utenti riscritte da `strumenti/note_pulite.py`); `strumenti/`, `data/` e i dettagli sulle fonti (`CLAUDE.local.md`)
   solo in locale. Storia del repo riscritta da zero.
 - 2026-12-01 — Lingua: al posto delle due bandierine affiancate, una sola bandierina con freccetta che apre un piccolo menu a tendina (Italiano / English).
+- 2026-12-01 — Dettaglio veicolo: etichette uguali a quelle della lista e nello stesso ordine (tipo → Unico / ★ N versioni uniche / Base → classe → set), da un'unica funzione `etichette()`.
