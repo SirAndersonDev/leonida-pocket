@@ -45,7 +45,7 @@ a { color: var(--acqua); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; min-height: clamp(330px, 62vw, 470px); display: flex; align-items: flex-end; background: #7a1d78; }
-.hero img.sfondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 25%; }
+.hero img.sfondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 25%; transition: opacity .35s ease; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,10,43,0) 30%, rgba(21,10,43,.55) 62%, var(--notte) 100%), linear-gradient(90deg, rgba(122,29,120,.45), rgba(122,29,120,0) 60%); }
 .hero-in { position: relative; z-index: 1; width: 100%; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 26px 16px; max-width: 1100px; margin: 0 auto; }
 .kicker { font-family: var(--f-script); font-size: 26px; color: var(--sole); text-shadow: 0 0 14px rgba(255, 61, 154, .8); line-height: 1; }
@@ -220,9 +220,29 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 13v
 .velo { position: fixed; inset: 0; background: rgba(8, 3, 18, .72); z-index: 40; }
 .foglio { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 92%; overflow-y: auto; overscroll-behavior: contain; background: var(--notte); border-radius: 20px 20px 0 0; border-top: 2px solid var(--rosa); box-shadow: 0 -10px 40px rgba(255, 61, 154, .25); padding-bottom: env(safe-area-inset-bottom, 0px); animation: sali .22s ease-out; }
 @media (min-width: 760px) { .foglio { left: 50%; right: auto; width: 680px; transform: translateX(-50%); bottom: 4%; max-height: 88%; border-radius: 20px; border: 1px solid var(--linea); } }
-@keyframes sali { from { transform: translateY(30px); opacity: .4; } }
-@media (min-width: 760px) { @keyframes sali { from { opacity: .3; } } }
-@media (prefers-reduced-motion: reduce) { .foglio { animation: none; } .card { transition: none; } }
+@keyframes sali { from { transform: translateY(48px); opacity: .3; } }
+@keyframes scendi { to { transform: translateY(48px); opacity: 0; } }
+@media (min-width: 760px) {
+  @keyframes sali { from { transform: translate(-50%, 18px) scale(.98); opacity: 0; } }
+  @keyframes scendi { to { transform: translate(-50%, 18px) scale(.98); opacity: 0; } }
+}
+/* animazioni: velo e foglio entrano ed escono, il contenuto del foglio affiora a scalini, i pulsanti rispondono al tocco */
+.velo { animation: velo-in .25s ease-out; }
+.velo.esce { animation: velo-via .2s ease-in forwards; }
+@keyframes velo-in { from { opacity: 0; } }
+@keyframes velo-via { to { opacity: 0; } }
+.foglio.esce { animation: scendi .2s ease-in forwards; pointer-events: none; }
+.f-testa > :not(.chiudi), .f-corpo > * { animation: affiora .34s cubic-bezier(.2, .8, .3, 1) backwards; }
+.f-corpo > :nth-child(2) { animation-delay: .04s; }
+.f-corpo > :nth-child(3) { animation-delay: .08s; }
+.f-corpo > :nth-child(n+4) { animation-delay: .12s; }
+@keyframes affiora { from { opacity: 0; transform: translateY(10px); } }
+.lista { transition: opacity .15s ease; }
+.lista.attesa { opacity: .35; pointer-events: none; }
+.chip, .sezioni a, .seg button, .btn-vs, .az, .altri { transition: transform .12s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
+.chip:active, .sezioni a:active, .seg button:active, .btn-vs:active, .altri:active { transform: scale(.95); }
+.az:active { transform: scale(.88); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
 .f-testa { position: sticky; top: 0; z-index: 2; background: linear-gradient(120deg, #3a1268, #a12a7c 55%, #ff6f4a); padding: 16px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); }
 .f-testa .chiudi { position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); top: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(21, 10, 43, .55); color: #fff; font-size: 20px; cursor: pointer; }
 .f-testa .marca { color: #ffe3f1; }
@@ -698,11 +718,12 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (si) { try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {} }  // chiede al browser di non cancellarli da solo
     document.querySelectorAll(`[data-pref="${CSS.escape(id)}"]`).forEach(b => segnaPref(b, si));
     const q = document.querySelector(`#chipsTipo .chip[data-t="${PREF_T}"] .q`); if (q) q.textContent = contaPref();
-    if (stato.tipo === PREF_T) { const y = scrollY; aggiorna(); scrollTo(0, y); }
+    if (stato.tipo === PREF_T) { const y = scrollY; aggiorna(false); scrollTo(0, y); }
   }
   function segnaPref(b, si) {
     const v = BYID[b.dataset.pref];
     b.setAttribute("aria-pressed", String(si));
+    if (si && MOTO) b.querySelector("svg")?.animate?.([{ transform: "scale(.5)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }], { duration: 340, easing: "ease-out" });
     if (b.classList.contains("btn-vs")) b.textContent = si ? L().prefSi : L().prefNo;
     else if (v) b.setAttribute("aria-label", (si ? L().prefTogli : L().prefAggiungi)(v.n));
   }
@@ -720,9 +741,18 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   }
   const VS = "⇄";  // nella pila di "Indietro" indica la schermata di confronto
   const PASSO = 60;
+  // animazioni solo se il sistema non chiede di ridurre il movimento
+  const MOTO = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // le prime schede (o righe) appena messe nella lista entrano a scalini, dal basso
+  function animaEntrata(els) {
+    if (!MOTO) return;
+    els.slice(0, 16).forEach((el, i) => el.animate?.([{ opacity: 0, transform: "translateY(14px) scale(.98)" }, { opacity: 1, transform: "none" }],
+      { duration: 360, delay: i * 30, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "backwards" }));
+  }
   // all'apertura il Garage parte dalle sole auto e le Armi da tutte, ordinate per Voto Pocket se non si è scelto altro;
   // ordine, vista e filtri del pannello restano salvati, separati per sezione
   let stato;
+  let giroSfondo = 0;
   function impostaSezione() {
     const c = CFG[SEZ];
     TIPI = c.tipi; STAT_K = c.stat; FILTRI = c.filtri;
@@ -734,8 +764,19 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     } catch (e) {}
     rifaiTesti();
     // sfondo, sezione evidenziata, filtri e ordinamenti della sezione
-    const img = document.querySelector(".hero img.sfondo");
-    img.srcset = `${ver(c.sfondo + "-800.webp")} 800w, ${ver(c.sfondo + ".webp")} 1400w`; img.src = ver(`${c.sfondo}-800.webp`); img.style.objectPosition = c.fuoco;
+    const img = document.querySelector(".hero img.sfondo"), giro = ++giroSfondo;
+    const metti = () => { img.srcset = `${ver(c.sfondo + "-800.webp")} 800w, ${ver(c.sfondo + ".webp")} 1400w`; img.src = ver(`${c.sfondo}-800.webp`); img.style.objectPosition = c.fuoco; };
+    if (giro === 1 || !MOTO) metti();
+    else {
+      img.style.opacity = "0";
+      setTimeout(() => {
+        if (giro !== giroSfondo) return;
+        metti();
+        const mostra = () => { if (giro === giroSfondo) img.style.opacity = ""; };
+        img.decode ? img.decode().then(mostra, mostra) : mostra();
+      }, 180);
+      document.querySelector(".hero p.sub")?.animate?.([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "ease-out" });
+    }
     document.querySelectorAll(".sezioni a").forEach(a => a.dataset.sez === SEZ ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     const di = el => el.dataset.sez.split(" ").includes(SEZ);  // data-sez="garage armi": sezioni in cui si vede
     document.querySelectorAll(".pannello label[data-sez]").forEach(l => { l.hidden = !di(l); });
@@ -815,7 +856,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     aggiorna();
   }
 
-  function aggiorna() {
+  function aggiorna(anima = true) {
     const q = stato.q.trim().toLowerCase();
     vista = DATI.filter(v =>
       (!stato.tipo || (stato.tipo === PREF_T ? isPref(v.id) : v.t === stato.tipo)) && (!stato.classe || v.c === stato.classe) && (!stato.marca || v.m === stato.marca) &&
@@ -838,7 +879,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     $("verso").textContent = desc ? "↓" : "↑";
     $("verso").setAttribute("aria-label", desc ? L().desc : L().asc);
     $("lista").classList.toggle("tab", stato.vista === "tabella");
-    mostrati = 0; $("lista").innerHTML = ""; altri();
+    mostrati = 0; $("lista").innerHTML = ""; $("lista").classList.remove("attesa"); altri(anima);
     salva();
   }
 
@@ -930,7 +971,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     return `<tr data-id="${esc(v.id)}" tabindex="0" class="${v.u ? "unico" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}"><td class="v"><span class="rv">${btnStella(v)}${foto(v)}<span><span class="rn">${esc(v.n)}</span><span class="rm">${sotto}</span></span></span></td>${v.vp != null ? `<td class="vt"><span class="voto ${votoCls(v.vp)}">${v.vp.toFixed(1)}</span></td>` : `<td class="n vuoto">–</td>`}${celle}${ex ? `<td>${esc(ex[1](v) ?? "–")}</td>` : ""}</tr>`;
   }
 
-  function altri() {
+  function altri(anima = true) {
     const Ls = $("lista");
     Ls.querySelector(".altri")?.remove();
     if (!vista.length) {
@@ -938,10 +979,18 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       Ls.innerHTML = `<div class="vuoto"><strong>${p ? L().nessunPref : L().nessunVeicolo}</strong>${p ? L().nessunPrefSub : L().nessunRisultato}</div>`; return;
     }
     const pezzo = vista.slice(mostrati, mostrati + PASSO);
+    let nuovi;
     if (stato.vista === "tabella") {
       if (!Ls.querySelector("tbody")) Ls.insertAdjacentHTML("beforeend", testaTabella());
-      Ls.querySelector("tbody").insertAdjacentHTML("beforeend", pezzo.map(riga).join(""));
-    } else Ls.insertAdjacentHTML("beforeend", pezzo.map(card).join(""));
+      const tb = Ls.querySelector("tbody"), prima = tb.children.length;
+      tb.insertAdjacentHTML("beforeend", pezzo.map(riga).join(""));
+      nuovi = [...tb.children].slice(prima);
+    } else {
+      const prima = Ls.children.length;
+      Ls.insertAdjacentHTML("beforeend", pezzo.map(card).join(""));
+      nuovi = [...Ls.children].slice(prima);
+    }
+    if (anima) animaEntrata(nuovi);
     mostrati += PASSO;
     caricaFoto(Ls);
     if (mostrati < vista.length) Ls.insertAdjacentHTML("beforeend", `<button class="altri" type="button">${L().mostraAltri(Math.min(PASSO, vista.length - mostrati), vista.length - mostrati)}</button>`);
@@ -951,7 +1000,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   let ultimoFocus = null, aperto = null, pila = [];  // pila: schede da cui si è arrivati, per "Indietro"
   // apertura del foglio: tiene la pila per "Indietro" (schede e confronto)
   function entra(id, indietro) {
-    if ($("foglio").hidden) pila = [];
+    if ($("foglio").hidden || $("foglio").classList.contains("esce")) pila = [];
     else if (!indietro && aperto && aperto !== id) pila.push(aperto);
     aperto = id;
     ultimoFocus = ultimoFocus || document.activeElement;
@@ -960,6 +1009,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   }
   function mostraFoglio(hash, daStoria) {
     const F = $("foglio");
+    F.classList.remove("esce"); $("velo").classList.remove("esce");
     F.hidden = false; $("velo").hidden = false; F.scrollTop = 0;
     F.querySelectorAll(".foto[data-bg]").forEach(el => el.style.cssText = el.dataset.bg);
     document.body.style.overflow = "hidden";
@@ -1054,8 +1104,18 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       </div>`;
     mostraFoglio(id, daStoria);
   }
+  // il foglio scende e il velo sfuma; poi si nascondono (subito se il movimento è ridotto)
+  function nascondiFoglio() {
+    const F = $("foglio"), V = $("velo");
+    if (F.hidden) return;
+    if (!MOTO) { F.hidden = V.hidden = true; return; }
+    F.classList.add("esce"); V.classList.add("esce");
+    const fine = () => { if (!F.classList.contains("esce")) return; F.classList.remove("esce"); V.classList.remove("esce"); F.hidden = V.hidden = true; };
+    F.addEventListener("animationend", e => { if (e.target === F) fine(); }, { once: true });
+    setTimeout(fine, 300);
+  }
   function chiudi(tieni) {
-    $("foglio").hidden = true; $("velo").hidden = true; document.body.style.overflow = ""; pila = []; aperto = null;
+    nascondiFoglio(); document.body.style.overflow = ""; pila = []; aperto = null;
     if (!tieni && cmp.length === 2) cmp = [];  // chiuso il confronto, si riparte da zero
     try { history.replaceState(null, "", location.pathname + location.search + (prefisso(SEZ) && "#" + prefisso(SEZ))); } catch (e) {}
     if (!tieni) { ultimoFocus?.focus?.(); }
@@ -1205,7 +1265,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   });
   $("scelta").addEventListener("click", e => { if (e.target.closest("#sceltaAnnulla")) { cmp = []; barraScelta(); } });
   $("velo").addEventListener("click", () => chiudi());
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("foglio").hidden) chiudi(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("foglio").hidden && !$("foglio").classList.contains("esce")) chiudi(); });
   window.addEventListener("hashchange", apriDaHash);
   // barra delle sezioni: la sezione attuale torna in cima, l'altra si apre (con la sua voce nella cronologia)
   document.querySelector(".sezioni").addEventListener("click", e => {
@@ -1217,15 +1277,16 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   });
   window.addEventListener("popstate", () => { if (sezDaHash() !== SEZ) cambiaSezione(sezDaHash()); });
   function cambiaSezione(sez) {
-    $("foglio").hidden = true; $("velo").hidden = true; document.body.style.overflow = ""; pila = []; aperto = null; ultimoFocus = null;
+    $("foglio").hidden = true; $("velo").hidden = true; $("foglio").classList.remove("esce"); $("velo").classList.remove("esce");
+    document.body.style.overflow = ""; pila = []; aperto = null; ultimoFocus = null;
     cmp = []; SEZ = sez; DATI = []; BYID = {};
     impostaSezione();
-    $("lista").innerHTML = `<div class="vuoto"><strong>${L().carico}</strong>${L().caricoSub}</div>`;
+    $("lista").classList.add("attesa");  // la lista vecchia sfuma finché non arrivano i dati nuovi
     barraScelta();
     carica();
   }
   $("chipsTipo").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { stato.tipo = c.dataset.t; aggiorna(); } });
-  let timer; $("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { stato.q = e.target.value; aggiorna(); }, 120); });
+  let timer; $("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { stato.q = e.target.value; aggiorna(false); }, 120); });
   TUTTI_FILTRI.forEach(k => $(k).addEventListener("change", e => { stato[k] = e.target.value; aggiorna(); }));
   $("ordina").addEventListener("change", e => ordinaPer(e.target.value));
   $("verso").addEventListener("click", () => { stato.desc = !stato.desc; aggiorna(); });
@@ -1256,18 +1317,36 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
 
   // dati della sezione e della lingua scelte (veicoli-it.json, armi-en.json…); se il foglio è aperto si riapre lo stesso
   // veicolo/arma (o confronto) nella nuova lingua; una risposta arrivata dopo un altro cambio si ignora
+  // I dati letti restano in memoria (CACHE) e, dopo la prima sezione, si leggono in sottofondo anche le altre: così il
+  // cambio di sezione è immediato. "Carico…" compare solo se i dati tardano.
   let richiesta = 0;
+  const CACHE = {};
+  function leggi(file, lingua) {
+    const k = file + "-" + lingua;
+    return CACHE[k] ||= fetch(ver(`${k}.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(err => { delete CACHE[k]; throw err; });
+  }
+  function precarica() {
+    const tutte = () => Object.values(CFG).forEach(c => leggi(c.file, LINGUA).catch(() => {}));
+    "requestIdleCallback" in window ? requestIdleCallback(tutte, { timeout: 4000 }) : setTimeout(tutte, 1500);
+  }
   function carica() {
     rifaiTesti();
     applicaTesti();
     const n = ++richiesta, file = CFG[SEZ].file;
-    fetch(ver(`${file}-${LINGUA}.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    const attesa = setTimeout(() => {
+      if (n === richiesta) { $("lista").classList.remove("attesa"); $("lista").innerHTML = `<div class="vuoto"><strong>${L().carico}</strong>${L().caricoSub}</div>`; }
+    }, 400);
+    leggi(file, LINGUA).then(d => {
+      clearTimeout(attesa);
       if (n !== richiesta) return;
       AGGIORNATO = d.aggiornato;
       applicaTesti();
       init(d[file]);
+      precarica();
     }).catch(err => {
-      if (n === richiesta) $("lista").innerHTML = `<div class="vuoto"><strong>${L().chiuso}</strong>${L().chiusoSub}</div>`;
+      clearTimeout(attesa);
+      if (n === richiesta) { $("lista").classList.remove("attesa"); $("lista").innerHTML = `<div class="vuoto"><strong>${L().chiuso}</strong>${L().chiusoSub}</div>`; }
     });
   }
   impostaSezione();
