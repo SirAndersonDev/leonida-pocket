@@ -127,7 +127,6 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 13v
 @media (max-width: 699px) {
   .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
   .lista .ritaglio { aspect-ratio: 2 / 1; }
-  .lista .card { grid-template-rows: auto 1fr; }
   .lista .card-in { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px 8px; }
   .lista .riga1 { gap: 5px; align-items: flex-start; }
   .lista .nome { font-size: 14px; overflow-wrap: break-word; }
@@ -139,10 +138,31 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 13v
   .lista .mini { grid-template-columns: minmax(0, max-content) minmax(14px, 1fr) auto; gap: 5px; font-size: 10px; margin-top: auto; }
   .lista .mini span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lista .mini b { font-size: 11px; }
+  .lista .azioni { top: 4px; right: 4px; gap: 4px; }
+  .lista .az { width: 29px; height: 29px; }
+  .lista .az svg { width: 15px; height: 15px; }
 }
 @media (min-width: 1020px) { .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card { position: relative; text-align: left; width: 100%; background: var(--notte-2); border: 1px solid var(--linea); border-radius: var(--r); padding: 0; overflow: hidden; cursor: pointer; display: grid; min-width: 0; transition: transform .12s, border-color .12s; }
 .card:hover { border-color: var(--rosa); }
+/* la scheda è un riquadro con dentro il pulsante che apre il dettaglio e, sopra la foto, i pulsanti Confronta e Preferito */
+.card-btn { display: grid; grid-template-rows: auto 1fr; align-content: start; width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.card-btn:focus-visible { outline: 2px solid var(--sole); outline-offset: -2px; border-radius: var(--r); }
+.azioni { position: absolute; z-index: 1; top: 6px; right: 6px; display: flex; gap: 6px; }
+.az { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(21, 10, 43, .62); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.az svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.az.pref[aria-pressed="true"] { color: var(--sole); border-color: rgba(255, 209, 102, .6); }
+.az.pref[aria-pressed="true"] svg { fill: currentColor; }
+.az.vs[aria-pressed="true"] { background: var(--sole); color: #1a0620; border-color: transparent; }
+.az:focus-visible { outline: 2px solid var(--sole); outline-offset: 1px; }
+@media (hover: hover) { .az:hover { border-color: var(--sole); } }
+.tabella .az { flex: none; width: 28px; height: 28px; margin: -4px 0 -4px -6px; border: 0; background: none; color: var(--testo-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tabella .az svg { width: 16px; height: 16px; }
+.chip.pref { color: var(--sole); }
+.chip.pref[aria-pressed="true"] { color: #1a0620; }
+.btn-vs + .btn-vs { margin-left: 6px; }
+.btn-vs.pref { background: rgba(21, 10, 43, .6); color: #fff; }
+.btn-vs.pref[aria-pressed="true"] { background: rgba(21, 10, 43, .6); color: var(--sole); }
 .card:active { transform: scale(.985); }
 .card.unico { background: linear-gradient(135deg, rgba(255, 61, 154, .16), rgba(255, 138, 61, .06) 60%), var(--notte-2); border-color: rgba(255, 61, 154, .45); }
 .card.con-unici { border-color: rgba(255, 209, 102, .5); }
@@ -446,6 +466,10 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       chiudi: "Chiudi", hStat: "Statistiche", hDove: "Dove trovarlo", hSoldi: "Soldi", hReale: "Auto reale", hScheda: "Scheda",
       togli: "✕ Togli dal confronto", confrontaCon: n => "⇄ Confronta con " + n, confronta: "⇄ Confronta", confronto: "Confronto",
       toccaAltro: "Tocca un altro veicolo per confrontarli", annulla: "Annulla il confronto",
+      preferiti: "Preferiti", prefSi: "★ Nei preferiti", prefNo: "☆ Preferito",
+      prefAggiungi: n => "Aggiungi " + n + " ai preferiti", prefTogli: n => "Togli " + n + " dai preferiti",
+      vsAggiungi: n => "Confronta " + n + " con un altro", vsTogli: n => "Togli " + n + " dal confronto",
+      nessunPref: "Nessun preferito", nessunPrefSub: "Tocca la stellina ☆ di un veicolo per ritrovarlo qui. I preferiti restano salvati in questo browser.",
       pari: (a, p) => `Pari: ${a} statistiche a testa${p ? `, ${p} uguali` : ""}.`,
       avanti: (n, a, b, tot) => `<b>${n}</b> è avanti in ${a} statistiche su ${tot}${b ? `, l'altro in ${b}` : ""}.`,
       nessunaStat2: "Nessuna statistica pubblicata per questi veicoli.",
@@ -473,6 +497,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         versioniTesto: "Di quest'arma esistono esemplari unici, con finiture o parti speciali. Toccane uno per la sua scheda.",
         costruitoSu: (b, n) => `È un esemplare unico basato su ${b}${n ? `, che ha altre ${n === 1 ? "una versione unica" : n + " versioni uniche"}` : ""}.`,
         toccaAltro: "Tocca un'altra arma per confrontarle", nessunaStat2: "Nessuna statistica pubblicata per queste armi.",
+        nessunPrefSub: "Tocca la stellina ☆ di un'arma per ritrovarla qui. I preferiti restano salvati in questo browser.",
         info: { m: "Marca", c: "Classe", cal: "Calibro", fu: "Tipo di fuoco", mg: "Caricatore", pr: "Prezzo" },
         inVendita: "In vendita da", ricarica: p => "munizioni " + p, hAcc: "Munizioni e accessori", munizioni: "Munizioni",
         accTesto: "Accessori montabili, per tipo", dotazione: "Parti montate di serie", colpi: n => n + " colpi",
@@ -531,6 +556,10 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       chiudi: "Close", hStat: "Stats", hDove: "Where to find it", hSoldi: "Money", hReale: "Real-life car", hScheda: "Details",
       togli: "✕ Remove from comparison", confrontaCon: n => "⇄ Compare with " + n, confronta: "⇄ Compare", confronto: "Comparison",
       toccaAltro: "Tap another vehicle to compare them", annulla: "Cancel comparison",
+      preferiti: "Favorites", prefSi: "★ Favorite", prefNo: "☆ Favorite",
+      prefAggiungi: n => "Add " + n + " to favorites", prefTogli: n => "Remove " + n + " from favorites",
+      vsAggiungi: n => "Compare " + n + " with another", vsTogli: n => "Remove " + n + " from comparison",
+      nessunPref: "No favorites yet", nessunPrefSub: "Tap the ☆ star on a vehicle to find it here. Favorites stay saved in this browser.",
       pari: (a, p) => `Tie: ${a} stats each${p ? `, ${p} equal` : ""}.`,
       avanti: (n, a, b, tot) => `<b>${n}</b> is ahead in ${a} of ${tot} stats${b ? `, the other in ${b}` : ""}.`,
       nessunaStat2: "No stats published for these vehicles.",
@@ -557,6 +586,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         versioniTesto: "This weapon has unique versions, with a special finish or parts. Tap one to open it.",
         costruitoSu: (b, n) => `A one-off based on the ${b}${n ? `, which has ${n === 1 ? "another unique version" : n + " more unique versions"}` : ""}.`,
         toccaAltro: "Tap another weapon to compare them", nessunaStat2: "No stats published for these weapons.",
+        nessunPrefSub: "Tap the ☆ star on a weapon to find it here. Favorites stay saved in this browser.",
         info: { m: "Make", c: "Class", cal: "Caliber", fu: "Fire mode", mg: "Magazine", pr: "Price" },
         inVendita: "Sold at", ricarica: p => "ammo " + p, hAcc: "Ammo and attachments", munizioni: "Ammo",
         accTesto: "Attachments you can fit, by type", dotazione: "Fitted as standard", colpi: n => n + " rounds",
@@ -649,6 +679,45 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
 
   let DATI = [], BYID = {}, vista = [], mostrati = 0, N_VOTO = 0, AGGIORNATO = "";
   let cmp = [];  // confronto: [id] = primo scelto, in attesa del secondo; [a, b] = confronto aperto
+  // preferiti: id salvati nel browser (localStorage "ld-preferiti", {garage: [...], armi: [...]}), restano alle visite successive.
+  // Il chip "★ Preferiti" (tipo PREF_T) mostra solo quelli della sezione.
+  const PREF_T = "★", PREF = { garage: [], armi: [] };
+  try {
+    const p = JSON.parse(localStorage.getItem("ld-preferiti") || "{}");
+    Object.keys(PREF).forEach(k => { if (Array.isArray(p[k])) PREF[k] = p[k].filter(x => typeof x === "string"); });
+  } catch (e) {}
+  const conPref = () => SEZ in PREF;
+  const isPref = id => conPref() && PREF[SEZ].includes(id);
+  const contaPref = () => conPref() ? PREF[SEZ].filter(id => BYID[id]).length : 0;
+  const ICO_VS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4"/></svg>`;
+  const ICO_STELLA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>`;
+  function cambiaPref(id) {
+    const l = PREF[SEZ], i = l.indexOf(id), si = i < 0;
+    if (si) l.push(id); else l.splice(i, 1);
+    try { localStorage.setItem("ld-preferiti", JSON.stringify(PREF)); } catch (e) {}
+    if (si) { try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {} }  // chiede al browser di non cancellarli da solo
+    document.querySelectorAll(`[data-pref="${CSS.escape(id)}"]`).forEach(b => segnaPref(b, si));
+    const q = document.querySelector(`#chipsTipo .chip[data-t="${PREF_T}"] .q`); if (q) q.textContent = contaPref();
+    if (stato.tipo === PREF_T) { const y = scrollY; aggiorna(); scrollTo(0, y); }
+  }
+  function segnaPref(b, si) {
+    const v = BYID[b.dataset.pref];
+    b.setAttribute("aria-pressed", String(si));
+    if (b.classList.contains("btn-vs")) b.textContent = si ? L().prefSi : L().prefNo;
+    else if (v) b.setAttribute("aria-label", (si ? L().prefTogli : L().prefAggiungi)(v.n));
+  }
+  const btnStella = (v, cls = "az pref") => `<button type="button" class="${cls}" data-pref="${esc(v.id)}" aria-pressed="${isPref(v.id)}" aria-label="${esc((isPref(v.id) ? L().prefTogli : L().prefAggiungi)(v.n))}">${ICO_STELLA}</button>`;
+  // sopra la foto della scheda: Confronta (sceglie il veicolo per il confronto, o lo apre se uno è già scelto) e Preferito
+  function azioni(v) {
+    if (!conPref()) return "";
+    const sc = cmp.length === 1 && cmp[0] === v.id;
+    return `<span class="azioni"><button type="button" class="az vs" data-vs="${esc(v.id)}" aria-pressed="${sc}" aria-label="${esc((sc ? L().vsTogli : L().vsAggiungi)(v.n))}">${ICO_VS}</button>${btnStella(v)}</span>`;
+  }
+  function vsDaLista(id) {
+    if (cmp.length === 1 && cmp[0] === id) { cmp = []; barraScelta(); }
+    else if (cmp.length === 1) scegli(id);
+    else { cmp = [id]; barraScelta(); }
+  }
   const VS = "⇄";  // nella pila di "Indietro" indica la schermata di confronto
   const PASSO = 60;
   // all'apertura il Garage parte dalle sole auto e le Armi da tutte, ordinate per Voto Pocket se non si è scelto altro;
@@ -714,7 +783,8 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     // il chip "Tutti" va in testa quando la sezione si apre su tutti i tipi (Armi), in fondo altrimenti (Garage)
     const chipTutti = `<button class="chip" data-t="">${L().tuttiChip || L().tutti}<span class="q">${DATI.length}</span></button>`;
     const chips = TIPI.filter(t => perTipo.get(t)).map(t => `<button class="chip" data-t="${esc(t)}">${tipo(t)}<span class="q">${perTipo.get(t)}</span></button>`).join("");
-    $("chipsTipo").innerHTML = CFG[SEZ].tipo0 ? chips + chipTutti : chipTutti + chips;
+    const chipPref = conPref() ? `<button class="chip pref" data-t="${PREF_T}">★ ${L().preferiti}<span class="q">${contaPref()}</span></button>` : "";
+    $("chipsTipo").innerHTML = chipPref + (CFG[SEZ].tipo0 ? chips + chipTutti : chipTutti + chips);
     const campi = { classe: v => v.c, marca: v => v.m, reale: v => v.mr, era: v => v.e, cal: v => v.cal, fu: v => v.fu, genere: v => v.c, zona: v => v.z };
     FILTRI.forEach(k => { if (campi[k]) opzioni($(k), conta(campi[k]), L().tutte); });
     if (FILTRI.includes("sic")) $("sic").innerHTML = `<option value="">${L().tutte}</option>` + [1, 2, 3].map(s => [s, DATI.filter(v => v.s === s).length]).filter(x => x[1]).map(([s, n]) => `<option value="${s}">${L().sicN[s]} (${n})</option>`).join("");
@@ -748,7 +818,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   function aggiorna() {
     const q = stato.q.trim().toLowerCase();
     vista = DATI.filter(v =>
-      (!stato.tipo || v.t === stato.tipo) && (!stato.classe || v.c === stato.classe) && (!stato.marca || v.m === stato.marca) &&
+      (!stato.tipo || (stato.tipo === PREF_T ? isPref(v.id) : v.t === stato.tipo)) && (!stato.classe || v.c === stato.classe) && (!stato.marca || v.m === stato.marca) &&
       (!stato.reale || v.mr === stato.reale) && (!stato.era || v.e === stato.era) && (!stato.cal || v.cal === stato.cal) && (!stato.fu || v.fu === stato.fu) &&
       (!stato.genere || v.c === stato.genere) && (!stato.zona || v.z === stato.zona) && (!stato.sic || v.s === +stato.sic) &&
       (!stato.unico || (stato.unico === "unico" ? v.u : stato.unico === "conunici" ? !v.u && v._u.length : !v.u)) && (!stato.constat || v.st) &&
@@ -826,7 +896,8 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (ord === "caricatore" && v.mg != null) mini = `<div class="mini"><span>${D.caricatore}</span><span></span><b>${v.mg}</b></div>`;
     if (SEZ === "colpi" && v.bot) mini = `<div class="mini"><span>${D.bottino}</span><span></span><b>${bottino(v)}</b></div>`;
     const nu = !v.u && v._u.length;
-    return `<button class="card${v.u ? " unico" : ""}${nu ? " con-unici" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}" data-id="${esc(v.id)}">
+    return `<div class="card${v.u ? " unico" : ""}${nu ? " con-unici" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}" data-id="${esc(v.id)}">
+      <button type="button" class="card-btn">
       <span class="ritaglio">${foto(v)}</span>
       <span class="card-in">
       <span class="riga1"><span class="nome">${esc(v.n)}</span>${v.y ? `<span class="anno">${v.y}</span>` : ""}${votoBadge(v)}</span>
@@ -834,7 +905,9 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       <span class="tags">${etichette(v)}</span>
       ${mini}
       </span>
-    </button>`;
+      </button>
+      ${azioni(v)}
+    </div>`;
   }
 
   // ---------- vista tabella: tutte le statistiche, intestazioni cliccabili per ordinare ----------
@@ -854,13 +927,16 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
       return x == null ? `<td class="n vuoto">–</td>` : `<td class="n${x >= 8 ? " top" : ""}" style="--p:${x * 10}%">${x.toFixed(1)}</td>`;
     }).join("");
     const sotto = [esc(v.m || ""), v.u ? `<span class="st">${D.unicoStella}</span>` : nu ? `<span class="st">★ ${D.nUniche(nu)}</span>` : ""].filter(Boolean).join(" · ");
-    return `<tr data-id="${esc(v.id)}" tabindex="0" class="${v.u ? "unico" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}"><td class="v"><span class="rv">${foto(v)}<span><span class="rn">${esc(v.n)}</span><span class="rm">${sotto}</span></span></span></td>${v.vp != null ? `<td class="vt"><span class="voto ${votoCls(v.vp)}">${v.vp.toFixed(1)}</span></td>` : `<td class="n vuoto">–</td>`}${celle}${ex ? `<td>${esc(ex[1](v) ?? "–")}</td>` : ""}</tr>`;
+    return `<tr data-id="${esc(v.id)}" tabindex="0" class="${v.u ? "unico" : ""}${cmp.length === 1 && cmp[0] === v.id ? " scelto" : ""}"><td class="v"><span class="rv">${btnStella(v)}${foto(v)}<span><span class="rn">${esc(v.n)}</span><span class="rm">${sotto}</span></span></span></td>${v.vp != null ? `<td class="vt"><span class="voto ${votoCls(v.vp)}">${v.vp.toFixed(1)}</span></td>` : `<td class="n vuoto">–</td>`}${celle}${ex ? `<td>${esc(ex[1](v) ?? "–")}</td>` : ""}</tr>`;
   }
 
   function altri() {
     const Ls = $("lista");
     Ls.querySelector(".altri")?.remove();
-    if (!vista.length) { Ls.innerHTML = `<div class="vuoto"><strong>${L().nessunVeicolo}</strong>${L().nessunRisultato}</div>`; return; }
+    if (!vista.length) {
+      const p = stato.tipo === PREF_T && !contaPref();
+      Ls.innerHTML = `<div class="vuoto"><strong>${p ? L().nessunPref : L().nessunVeicolo}</strong>${p ? L().nessunPrefSub : L().nessunRisultato}</div>`; return;
+    }
     const pezzo = vista.slice(mostrati, mostrati + PASSO);
     if (stato.vista === "tabella") {
       if (!Ls.querySelector("tbody")) Ls.insertAdjacentHTML("beforeend", testaTabella());
@@ -968,7 +1044,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
         <div class="marca">${esc([v.m, v.y, v.cal, v.z].filter(Boolean).join(" · "))}</div>
         <h2 id="fTitolo">${esc(v.n)}</h2>
         <div class="tags">${etichette(v)}</div>
-        ${btnConfronta(v)}
+        ${btnConfronta(v)}${conPref() ? `<button type="button" class="btn-vs pref" data-pref="${esc(v.id)}" aria-pressed="${isPref(v.id)}">${isPref(v.id) ? D.prefSi : D.prefNo}</button>` : ""}
       </div>
       <div class="f-corpo">
         ${v.img ? `<div class="f-foto"><span class="foto" role="img" aria-label="${esc(v.n)}" style="${sprite(v.img)}"></span></div>` : ""}
@@ -1000,6 +1076,11 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     const B = $("scelta"), v = cmp.length === 1 ? BYID[cmp[0]] : null;
     document.body.classList.toggle("scegli", !!v);
     document.querySelectorAll("#lista .scelto").forEach(el => el.classList.remove("scelto"));
+    document.querySelectorAll("#lista .az.vs").forEach(b => {
+      const si = !!v && b.dataset.vs === v.id, x = BYID[b.dataset.vs];
+      b.setAttribute("aria-pressed", String(si));
+      if (x) b.setAttribute("aria-label", (si ? L().vsTogli : L().vsAggiungi)(x.n));
+    });
     if (!v) { B.hidden = true; B.innerHTML = ""; return; }
     document.querySelectorAll(`#lista [data-id="${CSS.escape(v.id)}"]`).forEach(el => el.classList.add("scelto"));
     B.innerHTML = `${foto(v)}<p><b>⇄ ${esc(v.n)}</b>${L().toccaAltro}</p><button type="button" id="sceltaAnnulla" aria-label="${L().annulla}">✕</button>`;
@@ -1101,6 +1182,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
   // ---------- eventi ----------
   $("lista").addEventListener("click", e => {
     const o = e.target.closest("[data-ord]"); if (o) { ordinaPer(o.dataset.ord); return; }
+    const a = e.target.closest(".az"); if (a) { if (a.dataset.pref) cambiaPref(a.dataset.pref); else vsDaLista(a.dataset.vs); return; }
     const c = e.target.closest("[data-id]"); if (c) { tocca(c); return; }
     if (e.target.closest(".altri")) altri();
   });
@@ -1117,6 +1199,7 @@ footer { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-are
     if (t.id === "vsBtn") return scegli(t.dataset.id);
     if (t.id === "vsTogli") { cmp = []; barraScelta(); return apri(aperto, true, true); }
     if (t.dataset.apri) return apri(t.dataset.apri);
+    if (t.dataset.pref) return cambiaPref(t.dataset.pref);
     if (t.dataset.cambia) { cmp = [cmp[1 - +t.dataset.cambia]]; return chiudi(true); }
     if (t.closest(".galleria")) apri(t.dataset.id);
   });

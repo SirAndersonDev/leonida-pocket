@@ -23,6 +23,11 @@ in stile GTA VI (tramonto di Vice City: rosa neon, arancio, giallo sole, acqua, 
    veicolo (schede o tabella) → foglio di confronto (foto, Voto Pocket, 5 statistiche a barre contrapposte con la
    migliore in giallo, punteggi, prestazioni, soldi, scheda). "Cambia" sostituisce uno dei due; link `#vs/<id>/<id>`.
    Niente conteggi (602 veicoli, 281 unici…) nell'intestazione né sopra la lista: l'utente non li vuole. Etichette nell'ordine tipo → Unico / ★ N versioni uniche / Base → classe.
+   **Sulle schede** (sopra la foto, in alto a destra) due pulsanti: ⇄ Confronta (sceglie il veicolo; se uno è già
+   scelto apre il confronto) e ☆ Preferito. Anche nel dettaglio ("☆ Preferito") e nella tabella (stellina prima del nome).
+   **Preferiti** (Garage e Armi, non Colpi): salvati nel browser (`localStorage`, chiave `ld-preferiti`,
+   `{garage: [id], armi: [id]}`), restano alle visite successive sullo stesso browser (non fra dispositivi).
+   Il chip "★ Preferiti", primo della riga dei tipi, mostra solo quelli della sezione.
    **Regola dell'utente:** non mostrare quali fonti dicono cosa né se concordano; le info di più fonti si uniscono
    (luoghi in lista, note senza doppioni, auto reali in un'unica lista "Ricorda anche").
 2. **Due lingue** (v7): italiano predefinito e inglese, scelti dal menu in alto a destra: bandierina della lingua attuale con freccetta, che apre una tendina con le due lingue (chiave `ld-lingua`).
@@ -157,7 +162,7 @@ Archivo (testo), JetBrains Mono (numeri).
 - Vecchio artifact privato su claude.ai (v7 del solo Garage): abbandonato, non si aggiorna più.
 - ~11 MB in tutto (pagina, dati di veicoli, armi e colpi in due lingue, 38 + 13 fogli di foto, 15 fogli di mappa da
   ~310 KB, tre sfondi, copertina). Stato salvato nel browser con le chiavi `ld-pocket` (Garage), `ld-pocket-armi`
-  (Armi) e `ld-pocket-colpi` (Colpi).
+  (Armi) e `ld-pocket-colpi` (Colpi); preferiti in `ld-preferiti`.
 - Veicoli: 602 (558 dalla lista principale, di cui 281 unici, più 44 versioni di polizia/taxi/mezzi del mondo da
   un'altra fonte). Foto per 593 (443 senza filigrana), auto reale per 465, posizione per ~515, statistiche per 440. 142 modelli base hanno
   versioni uniche. "Dove trovarlo", soldi e descrizioni in italiano (707 traduzioni, 460 veicoli con descrizione).
@@ -205,3 +210,5 @@ Archivo (testo), JetBrains Mono (numeri).
   testi ed etichette più piccoli, barretta in fondo alla scheda). Provato a 320 e 375 px.
 - 2026-12-06 — Foto dei veicoli senza filigrana per 443 su 593 (catture dal gioco più grandi, da un'altra fonte, ritagliate
   a 2:1; ogni foto confrontata a mano con la vecchia, 3 scartate); le altre restano con la filigrana. 38 fogli.
+- 2026-12-06 — Pulsanti ⇄ Confronta e ☆ Preferito sulle schede di Garage e Armi; preferiti salvati nel browser
+  (`ld-preferiti`) e chip "★ Preferiti" in testa alla riga dei tipi. Stellina anche nel dettaglio e nella tabella.
