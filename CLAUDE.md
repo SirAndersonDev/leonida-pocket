@@ -59,6 +59,13 @@ HTML di una sola sezione hanno `data-sez` (filtri del pannello, voci dell'ordina
 `#vs/<a>/<b>` (come prima), Armi `#armi`, `#armi/<id>`, `#armi/vs/<a>/<b>`, Colpi `#colpi`, `#colpi/<id>`; il cambio di
 sezione entra nella cronologia. `data-sez` può elencare più sezioni (`data-sez="garage armi"`).
 
+**Animazioni** (tutte spente se il sistema chiede di ridurre il movimento, `MOTO` nel codice): le schede e le righe
+nuove entrano a scalini (`animaEntrata()`, non mentre si scrive nella ricerca né togliendo un preferito); il foglio del
+dettaglio sale e alla chiusura scende (`nascondiFoglio()`), il suo contenuto affiora; lo sfondo cambia in dissolvenza;
+pulsanti e chip rispondono al tocco. I dati letti restano in memoria (`CACHE`) e, dopo la prima sezione, si leggono in
+sottofondo anche le altre (`precarica()`): il cambio di sezione è immediato e "Carico…" compare solo se i dati tardano
+più di 0,4 s.
+
 ## Struttura
 
 | Percorso | Cosa contiene |
@@ -212,3 +219,5 @@ Archivo (testo), JetBrains Mono (numeri).
   a 2:1; ogni foto confrontata a mano con la vecchia, 3 scartate); le altre restano con la filigrana. 38 fogli.
 - 2026-12-06 — Pulsanti ⇄ Confronta e ☆ Preferito sulle schede di Garage e Armi; preferiti salvati nel browser
   (`ld-preferiti`) e chip "★ Preferiti" in testa alla riga dei tipi. Stellina anche nel dettaglio e nella tabella.
+- 2026-12-06 — Animazioni (schede a scalini, dettaglio che sale e scende, sfondo in dissolvenza, pulsanti al tocco);
+  dati delle sezioni in memoria e letti in anticipo: niente più lampo di "Carico il garage…" cambiando sezione.
