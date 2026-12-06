@@ -143,8 +143,12 @@ Poi pubblica con git (il sito si aggiorna da solo):
 
 1. Prova in locale (server "app", sotto), poi crea un branch (`git switch -c <tipo>/<cosa>`), fai il commit e il push.
 2. Apri una PR verso `main` (`gh pr create`). **`main` accetta solo PR** (regola "main solo tramite PR": niente push
-   diretti, forzati o cancellazioni, nessuna eccezione) e il merge lo fa solo l'utente.
-3. Al merge, `.github/workflows/pages.yml` pubblica `app/` su GitHub Pages in ~30 secondi.
+   diretti, forzati o cancellazioni, nessuna eccezione).
+3. Unisci la PR (`gh pr merge <n> --squash --delete-branch`, dal Terminale): dal 06/12/2026 l'utente ha detto di farlo
+   sempre, senza chiedere. Con PR impilate, dopo ogni merge unisci `main` nel branch successivo (il push forzato è bloccato).
+4. Al merge, `.github/workflows/pages.yml` pubblica `app/` su GitHub Pages in ~30 secondi: controlla che vada a buon fine
+   e guarda il sito. Se fallisce per un errore di GitHub, lancia un'esecuzione nuova (`gh workflow run pages.yml`): rilanciare
+   solo il job fallito dà "Multiple artifacts".
 
 **Attenzione agli account GitHub:** su questo PC la shell di Claude (Bash e PowerShell) vede `gh` loggato come
 `SirAnderson`, mentre il pannello Terminale dell'app vede `SirAndersonDev` (quello giusto, con permesso `workflow`).
