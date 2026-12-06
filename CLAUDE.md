@@ -201,3 +201,5 @@ Archivo (testo), JetBrains Mono (numeri).
 - 2026-12-01 — v9: sezione Colpi (234 posti da rapinare e ricettatori, ritagli della mappa ufficiale al posto delle
   foto, sicurezza e bottino dalle schede del gioco, sblocco come spoiler), sfondo "robbery". Barra delle sezioni più
   stretta sotto 400 px, senza icone sotto 340 px.
+- 2026-12-02 — Telefono (sotto 700 px): due schede per riga in tutte le sezioni, schede più compatte (foto intera 2:1,
+  testi ed etichette più piccoli, barretta in fondo alla scheda). Provato a 320 e 375 px.
